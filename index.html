@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="ivory" data-size="md" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lò Luyện Công Nghệ 10 — Thầy Tèo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Lora & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. HỆ THỐNG MÀU BẢO VỆ MẮT (ACADEMIC LUXURY / EDITORIAL)
+       ===================================================================== */
+    :root,
+    html[data-theme="ivory"] {
+      --bg-page: #F5F1E8;
+      --bg-card: #FAF7F0;
+      --bg-subtle: #EDE7DA;
+      --bg-hover: #E5DEC9;
+      --text-main: #2A2520;
+      --text-muted: #6C6358;
+      --accent: #9A7B4F;
+      --accent-soft: rgba(154, 123, 79, 0.13);
+      --accent-2: #2E5A4C;
+      --accent-2-soft: rgba(46, 90, 76, 0.11);
+      --border: #E2DACB;
+      --correct: #2E6F56;
+      --correct-bg: rgba(46, 111, 86, 0.10);
+      --correct-border: rgba(46, 111, 86, 0.45);
+      --wrong: #B2453E;
+      --wrong-bg: rgba(178, 69, 62, 0.09);
+      --wrong-border: rgba(178, 69, 62, 0.45);
+      --svg-stroke: #2A2520;
+      --svg-accent: #2E5A4C;
+      --svg-warm: #9A7B4F;
+      --shadow-card: 0 4px 24px -6px rgba(42, 37, 32, 0.06);
+    }
+
+    html[data-theme="sage"] {
+      --bg-page: #ECF1ED;
+      --bg-card: #F5F8F5;
+      --bg-subtle: #E1EAE3;
+      --bg-hover: #D4E2D7;
+      --text-main: #222B25;
+      --text-muted: #5A6B60;
+      --accent: #3A6B5C;
+      --accent-soft: rgba(58, 107, 92, 0.12);
+      --accent-2: #2A5246;
+      --accent-2-soft: rgba(42, 82, 70, 0.10);
+      --border: #D2DFD5;
+      --correct: #2E6F56;
+      --correct-bg: rgba(46, 111, 86, 0.11);
+      --correct-border: rgba(46, 111, 86, 0.45);
+      --wrong: #B2453E;
+      --wrong-bg: rgba(178, 69, 62, 0.09);
+      --wrong-border: rgba(178, 69, 62, 0.45);
+      --svg-stroke: #222B25;
+      --svg-accent: #2A5246;
+      --svg-warm: #7A6343;
+      --shadow-card: 0 4px 24px -6px rgba(34, 43, 37, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #181715;
+      --bg-card: #22201D;
+      --bg-subtle: #2C2925;
+      --bg-hover: #36322D;
+      --text-main: #E4DDD0;
+      --text-muted: #9E9587;
+      --accent: #C8A97E;
+      --accent-soft: rgba(200, 169, 126, 0.14);
+      --accent-2: #6DA38E;
+      --accent-2-soft: rgba(109, 163, 142, 0.14);
+      --border: #34302B;
+      --correct: #69A88E;
+      --correct-bg: rgba(105, 168, 142, 0.13);
+      --correct-border: rgba(105, 168, 142, 0.45);
+      --wrong: #D1726B;
+      --wrong-bg: rgba(209, 114, 107, 0.13);
+      --wrong-border: rgba(209, 114, 107, 0.45);
+      --svg-stroke: #E4DDD0;
+      --svg-accent: #6DA38E;
+      --svg-warm: #C8A97E;
+      --shadow-card: 0 6px 28px -6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       2. CỠ CHỮ LINH HOẠT
+       ===================================================================== */
+    html[data-size="sm"] {
+      --fs-question: 1.03rem;
+      --fs-option: 0.92rem;
+      --fs-note: 0.87rem;
+    }
+    html[data-size="md"] {
+      --fs-question: 1.18rem;
+      --fs-option: 1rem;
+      --fs-note: 0.93rem;
+    }
+    html[data-size="lg"] {
+      --fs-question: 1.34rem;
+      --fs-option: 1.12rem;
+      --fs-note: 1.02rem;
+    }
+
+    /* =====================================================================
+       3. TYPOGRAPHY & COMPONENTS
+       ===================================================================== */
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.72;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    .font-serif-ed { font-family: 'Lora', Georgia, serif; }
+    .text-muted { color: var(--text-muted); }
+    .q-title { font-size: var(--fs-question); line-height: 1.65; }
+    .q-option { font-size: var(--fs-option); line-height: 1.6; }
+    .q-note { font-size: var(--fs-note); line-height: 1.65; }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes gentleFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-gentle { animation: gentleFade 0.22s ease-out forwards; }
+
+    /* Nút đáp án trắc nghiệm */
+    .opt-btn {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent);
+    }
+    .opt-btn.is-selected {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .opt-btn.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--text-main);
+    }
+    .opt-btn.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--text-main);
+    }
+    .opt-btn.is-dim { opacity: 0.5; }
+
+    /* Thẻ chọn bài học */
+    .lesson-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+    .lesson-card:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-subtle);
+    }
+    .lesson-card.is-active {
+      background-color: var(--accent-2-soft);
+      border-color: var(--accent-2);
+      box-shadow: 0 2px 12px -4px rgba(46, 90, 76, 0.22);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#9A7B4F]/20">
+
+  <!-- Toast thông báo (thay alert/confirm) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-medium shadow-lg animate-gentle" style="background-color: var(--text-main); color: var(--bg-card);">
+    <span>✦</span>
+    <span id="toast-msg">Thông báo</span>
+  </div>
+
+  <!-- Thanh tiến độ siêu mảnh trên cùng -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50" style="background-color: var(--bg-subtle);">
+    <div id="top-progress-bar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--accent);"></div>
+  </div>
+
+  <!-- Header tối giản, sang trọng -->
+  <header class="sticky top-[3px] z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border);">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3">
+      <!-- Hàng 1: Thương hiệu + Công cụ bảo vệ mắt -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-serif-ed font-bold text-base shrink-0" style="background-color: var(--accent-2); color: #FAF7F0;">
+            CN
+          </div>
+          <div>
+            <h1 class="font-serif-ed text-lg sm:text-xl font-bold tracking-tight leading-tight">
+              Lò Luyện Công Nghệ 10 — Thầy Tèo
+            </h1>
+            <p class="text-xs text-muted">
+              Công nghệ Công nghiệp • Trọn bộ 6 Bài (Bài 6 → Bài 11) • Đủ 230 TN & 29 cụm ĐS
+            </p>
+          </div>
+        </div>
+
+        <!-- Bộ chỉnh dịu mắt -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center p-1 rounded-xl surface-subtle text-xs font-medium" role="group" aria-label="Bảng màu bảo vệ mắt">
+            <button onclick="setTheme('ivory')" id="theme-ivory" class="px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5" title="Nền giấy ngà ấm">
+              <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#F5F1E8;"></span>
+              <span class="hidden sm:inline">Ngà Ấm</span>
+            </button>
+            <button onclick="setTheme('sage')" id="theme-sage" class="px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5" title="Nền xanh xám dịu mắt">
+              <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#DCE7DF;"></span>
+              <span class="hidden sm:inline">Lục Dịu</span>
+            </button>
+            <button onclick="setTheme('dark')" id="theme-dark" class="px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5" title="Nền than ấm ban đêm">
+              <span class="w-2.5 h-2.5 rounded-full border border-white/25" style="background:#181715;"></span>
+              <span class="hidden sm:inline">Đêm Êm</span>
+            </button>
+          </div>
+
+          <div class="inline-flex items-center p-1 rounded-xl surface-subtle text-xs font-semibold" role="group" aria-label="Cỡ chữ">
+            <button onclick="setFontSize('sm')" id="size-sm" class="px-2 py-1.5 rounded-lg transition-all">A-</button>
+            <button onclick="setFontSize('md')" id="size-md" class="px-2 py-1.5 rounded-lg transition-all">A</button>
+            <button onclick="setFontSize('lg')" id="size-lg" class="px-2 py-1.5 rounded-lg transition-all">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hàng 2: 2 Tab chính (Ôn tập câu hỏi & Sổ tay lý thuyết từng bài) -->
+      <nav class="flex items-center justify-between gap-2 pt-2 border-t overflow-x-auto no-scrollbar" style="border-color: var(--border);">
+        <div class="flex items-center gap-1.5">
+          <button onclick="switchMainTab('quiz')" id="mtab-quiz" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            1. Luyện Đề theo Bài
+          </button>
+          <button onclick="switchMainTab('notes')" id="mtab-notes" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            2. Tóm tắt 6 Bài (Cấp tốc)
+          </button>
+        </div>
+
+        <button onclick="toggleLessonPicker()" id="btn-toggle-picker" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold surface-subtle hover:opacity-85 flex items-center gap-1.5">
+          <span>📚 Đang chọn: <strong id="selected-lessons-summary" style="color: var(--accent-2);">6/6 bài</strong></span>
+          <span id="picker-chevron">▴</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-5">
+
+    <!-- ===================================================================
+         KHUNG CHỌN BÀI ĐỂ ÔN (HỖ TRỢ CHỌN 1 BÀI HOẶC GỘP NHIỀU BÀI)
+         =================================================================== -->
+    <section id="lesson-picker-panel" class="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5 animate-gentle">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div>
+          <p class="text-xs uppercase tracking-widest font-bold" style="color: var(--accent);">Chọn bài cần ôn</p>
+          <p class="text-xs text-muted">Bấm vào 1 bài để ôn riêng, hoặc bật <strong>Chọn nhiều bài</strong> để gộp bài luyện tổng hợp / thi thử.</p>
+        </div>
+
+        <!-- Các nút chọn nhanh -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <button onclick="toggleMultiSelectMode()" id="btn-multi-mode" class="px-3 py-1.5 rounded-xl border transition-all" style="border-color: var(--border);">
+            ☐ Chọn nhiều bài
+          </button>
+          <button onclick="selectPreset('all')" class="px-2.5 py-1.5 rounded-xl surface-subtle hover:opacity-85">
+            Tất cả (6 bài)
+          </button>
+          <button onclick="selectPreset('tech')" class="px-2.5 py-1.5 rounded-xl surface-subtle hover:opacity-85">
+            Bài 6–7 (Công nghệ)
+          </button>
+          <button onclick="selectPreset('draw')" class="px-2.5 py-1.5 rounded-xl surface-subtle hover:opacity-85">
+            Bài 8–11 (Vẽ KT)
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 6 bài học -->
+      <div id="lesson-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <!-- Render bằng JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 1: LUYỆN ĐỀ (TRẮC NGHIỆM + ĐÚNG/SAI)
+         =================================================================== -->
+    <section id="panel-quiz" class="space-y-5 animate-gentle">
+      <!-- Thanh điều khiển chế độ học -->
+      <div class="surface-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex p-1 rounded-xl surface-subtle text-xs font-semibold">
+            <button onclick="setStudyMode('practice')" id="mode-practice" class="px-3 py-1.5 rounded-lg transition-all">Luyện tập</button>
+            <button onclick="setStudyMode('exam')" id="mode-exam" class="px-3 py-1.5 rounded-lg transition-all">Thi thử chuẩn</button>
+          </div>
+          <div class="inline-flex p-1 rounded-xl surface-subtle text-xs font-semibold">
+            <button onclick="setViewMode('focus')" id="view-focus" class="px-3 py-1.5 rounded-lg transition-all">Tập trung (1 câu)</button>
+            <button onclick="setViewMode('list')" id="view-list" class="px-3 py-1.5 rounded-lg transition-all">Danh sách</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="toggleQuestionMap()" class="px-3 py-1.5 rounded-xl text-xs font-semibold surface-subtle hover:opacity-85">
+            Bản đồ câu
+          </button>
+          <button onclick="shuffleQuestions()" class="px-3 py-1.5 rounded-xl text-xs font-semibold surface-subtle hover:opacity-85">
+            Trộn đề
+          </button>
+          <button onclick="resetCurrentScope()" class="px-3 py-1.5 rounded-xl text-xs font-semibold surface-subtle hover:opacity-85">
+            Làm lại
+          </button>
+          <button id="btn-submit-exam" onclick="submitExam()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm" style="background-color: var(--accent-2); color: #FAF7F0;">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Thống kê & Phím tắt -->
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl surface-card font-medium">
+            Đã làm: <strong id="stat-answered" style="color: var(--accent);">0</strong> / <span id="stat-total">0</span> ý
+          </span>
+          <span id="stat-correct-pill" class="px-3 py-1.5 rounded-xl font-medium" style="background-color: var(--correct-bg); color: var(--correct); border: 1px solid var(--correct-border);">
+            Đúng: <strong id="stat-correct">0</strong>
+          </span>
+          <span id="stat-wrong-pill" class="px-3 py-1.5 rounded-xl font-medium" style="background-color: var(--wrong-bg); color: var(--wrong); border: 1px solid var(--wrong-border);">
+            Sai: <strong id="stat-wrong">0</strong>
+          </span>
+        </div>
+        <div id="focus-hint" class="text-xs text-muted hidden md:block">
+          Phím nhanh: <kbd class="px-1.5 py-0.5 rounded surface-subtle font-mono text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 rounded surface-subtle font-mono text-[11px]">→</kbd> chuyển câu • <kbd class="px-1.5 py-0.5 rounded surface-subtle font-mono text-[11px]">A</kbd>–<kbd class="px-1.5 py-0.5 rounded surface-subtle font-mono text-[11px]">D</kbd> chọn MCQ
+        </div>
+      </div>
+
+      <!-- Banner kết quả Thi thử -->
+      <div id="exam-result-banner" class="hidden surface-card rounded-2xl p-6 animate-gentle" style="border-left: 4px solid var(--accent-2);">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="text-xs uppercase tracking-widest font-semibold" style="color: var(--accent);">Kết quả bài thi thử (Theo phạm vi bài đang chọn)</p>
+            <h2 class="font-serif-ed text-2xl sm:text-3xl font-bold">
+              Điểm số: <span id="exam-score" style="color: var(--accent-2);">0.00</span> / 10
+            </h2>
+            <p id="exam-comment" class="text-sm text-muted"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="setTypeFilter('wrong')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold hover:opacity-90" style="background-color: var(--accent-2); color: #FAF7F0;">
+              Xem câu làm sai
+            </button>
+            <button onclick="startNewMockExam()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold surface-subtle hover:opacity-85">
+              Rút đề mới
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bản đồ câu hỏi nhảy nhanh -->
+      <div id="question-map-panel" class="hidden surface-card rounded-2xl p-4 sm:p-5 space-y-3 animate-gentle">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Bản đồ câu hỏi (bấm để nhảy nhanh)</span>
+          <div class="flex items-center gap-3 text-[11px] text-muted">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--correct);"></span> Đúng hết</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--wrong);"></span> Có lỗi sai</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--accent);"></span> Đã làm</span>
+            <button onclick="toggleQuestionMap()" class="font-semibold hover:underline ml-1" style="color: var(--text-main);">Đóng ✕</button>
+          </div>
+        </div>
+        <div id="question-map-grid" class="grid grid-cols-7 sm:grid-cols-12 gap-1.5 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Thanh lọc dạng câu hỏi -->
+      <nav id="type-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></nav>
+
+      <!-- Danh sách câu hỏi -->
+      <div id="questions-container" class="space-y-5"></div>
+
+      <!-- Điều hướng Tập trung -->
+      <div id="focus-nav" class="hidden items-center justify-between gap-3 pt-2">
+        <button id="btn-prev" onclick="prevQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold surface-card hover:opacity-85 disabled:opacity-40 transition-all">
+          ← Câu trước
+        </button>
+        <span id="focus-counter" class="text-sm font-semibold text-muted font-serif-ed">Câu 1 / 1</span>
+        <button id="btn-next" onclick="nextQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-40" style="background-color: var(--accent-2); color: #FAF7F0;">
+          Câu sau →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: TÓM TẮT LÝ THUYẾT CẤP TỐC THEO CÁC BÀI ĐANG CHỌN
+         =================================================================== -->
+    <section id="panel-notes" class="hidden space-y-4 animate-gentle">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-1.5" style="border-left: 4px solid var(--accent);">
+        <p class="text-xs uppercase tracking-widest font-bold" style="color: var(--accent);">Ôn cấp tốc 1 phút / bài</p>
+        <h2 class="font-serif-ed text-xl sm:text-2xl font-bold">Sổ tay từ khóa & Sơ đồ chuẩn đề cương (Bài 6 → Bài 11)</h2>
+        <p class="text-sm text-muted">Hiển thị đúng các bài ông đang chọn ở bảng phía trên. Đọc lướt nắm khung rồi quay lại Tab 1 cày trọn bộ câu hỏi nhé!</p>
+      </div>
+      <div id="notes-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t py-5 text-center text-xs text-muted mt-8" style="border-color: var(--border);">
+    Lò Luyện Công Nghệ 10 — Thầy Tèo • Trường THCS&THPT Trần Văn Kiết (2026–2027)
+  </footer>
+
+  <!-- =======================================================================
+       DỮ LIỆU ĐỀ CƯƠNG ĐẦY ĐỦ 6 BÀI (BÀI 6 → BÀI 11) + SƠ ĐỒ SVG + LOGIC
+       ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. DANH MỤC 6 BÀI HỌC (BÀI 6 → BÀI 11) & TÓM TẮT LÝ THUYẾT CẤP TỐC
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 'b6', num: 'Bài 6', group: 'tech',
+        title: 'Cách mạng công nghiệp',
+        short: '4 cuộc CMCN: Mốc thời gian, phát minh, đặc trưng',
+        svgId: 'cmcn',
+        notes: [
+          '<strong>CMCN lần 1 (Nửa cuối TK XVIII):</strong> Động cơ hơi nước & cơ giới hóa. Phát minh: Máy kéo sợi (1764), Máy hơi nước James Watt (1784), Máy dệt Edmund Cartwright (1785), Luyện thép Henry Cort.',
+          '<strong>CMCN lần 2 (Nửa cuối TK XIX):</strong> Năng lượng điện & sản xuất hàng loạt. 3 phát minh nổi bật: Điện thoại (1875), Đèn sợi đốt (1880), Máy điện xoay chiều (1887).',
+          '<strong>CMCN lần 3 (Những năm 70 của TK XX):</strong> Máy tính, Công nghệ thông tin, Internet & Tự động hóa.',
+          '<strong>CMCN lần 4 (Những năm đầu TK XXI):</strong> 3 đặc trưng cơ bản: Công nghệ số, Tính kết nối (IoT), Trí tuệ nhân tạo (AI).'
+        ]
+      },
+      {
+        id: 'b7', num: 'Bài 7', group: 'tech',
+        title: 'Ngành nghề kĩ thuật, công nghệ',
+        short: 'Cơ khí, Điện – Điện tử & Định hướng chọn nghề',
+        notes: [
+          '<strong>Phân loại 2 nhóm ngành chính:</strong> (1) Cơ khí (thiết kế, chế tạo, lắp ráp, sửa chữa, bảo trì máy móc; môi trường khắc nghiệt, tiềm ẩn nguy cơ tai nạn) và (2) Điện, điện tử và viễn thông (lắp đặt điện, hệ thống điện, điện gió/mặt trời, bưu chính viễn thông).',
+          '<strong>Phân biệt yêu cầu:</strong> <em>Công nhân kĩ thuật</em> cần kĩ năng thực hành nghề vững vàng; <em>Kĩ sư</em> cần chuyên môn sâu, dùng thạo phần mềm thiết kế, thông thạo ngoại ngữ, làm việc độc lập và theo nhóm.',
+          '<strong>Định hướng:</strong> Căn cứ đầu tiên là xem xét triển vọng nghề nghiệp. Nhu cầu việc làm ngày càng <em>lớn</em>, yêu cầu lao động ngày càng <em>cao</em>. Các môn học nền tảng: Toán, Vật lí, Hóa học, Công nghệ, Tin học.'
+        ]
+      },
+      {
+        id: 'b8', num: 'Bài 8', group: 'draw',
+        title: 'Bản vẽ kĩ thuật & Tiêu chuẩn',
+        short: '5 tiêu chuẩn: Khổ giấy, Tỉ lệ, Nét vẽ, Chữ, Kích thước',
+        svgId: 'lines',
+        notes: [
+          '<strong>Tiêu chuẩn:</strong> Quốc tế = <strong>ISO</strong>; Việt Nam = <strong>TCVN</strong> (VD: TCVN 7285:2003 → số 7285, ban hành năm 2003). Gồm <strong>5 tiêu chuẩn</strong> theo thứ tự: (1) Khổ giấy → (2) Tỉ lệ → (3) Nét vẽ → (4) Chữ viết → (5) Ghi kích thước.',
+          '<strong>Khổ giấy (5 khổ chính):</strong> A0 (gốc), A1, A2, A3, A4. Khung vẽ kẻ nét liền đậm cách mép 20mm và 3 mép còn lại 10mm.',
+          '<strong>5 loại nét vẽ:</strong> Liền đậm (bao thấy, cạnh thấy); Liền mảnh (đường gióng, đường kích thước, đường gạch mặt cắt); Đứt mảnh (bao khuất, cạnh khuất); Gạch dài chấm mảnh (đường tâm, trục đối xứng); Lượn sóng (giới hạn hình chiếu/hình cắt).',
+          '<strong>Chữ viết & Kích thước:</strong> 2 kiểu chữ: Kiểu A (<em>d = 1/14 h</em>), Kiểu B (<em>d = 1/10 h</em>), <em>h</em> là chiều cao chữ hoa (mm). Đơn vị dài là <strong>mm</strong> (kích thước ghi là kích thước thực, không phụ thuộc tỉ lệ); đơn vị góc là độ, phút, giây.'
+        ]
+      },
+      {
+        id: 'b9', num: 'Bài 9', group: 'draw',
+        title: 'Hình chiếu vuông góc',
+        short: 'Phương pháp góc chiếu 1 & 3, Vị trí & 4 bước vẽ',
+        svgId: 'ortho',
+        notes: [
+          '<strong>2 phương pháp chiếu:</strong> Góc chiếu thứ nhất (Việt Nam dùng, phổ biến hơn; vật thể ở giữa mắt và mặt phẳng chiếu) & Góc chiếu thứ ba (châu Mỹ, Nhật Bản).',
+          '<strong>3 hình chiếu (Góc chiếu thứ nhất):</strong> Đứng (A — từ trước, hình chiếu chính, cho biết Dài & Cao); Bằng (B — từ trên, xoay P2 xuống 90° nằm DƯỚI Đứng, cho biết Dài & Rộng); Cạnh (C — từ trái, xoay P3 sang phải 90° nằm BÊN PHẢI Đứng, cho biết Rộng & Cao).',
+          '<strong>4 bước vẽ hình chiếu vuông góc:</strong> (1) Phân tích vật thể & chọn hướng chiếu → (2) Vẽ 3 hình chiếu hình hộp chữ nhật bao ngoài bằng nét liền mảnh → (3) Vẽ các bộ phận bằng nét liền mảnh → (4) Hoàn thiện nét vẽ theo tiêu chuẩn & ghi kích thước.'
+        ]
+      },
+      {
+        id: 'b10', num: 'Bài 10', group: 'draw',
+        title: 'Hình cắt và mặt cắt',
+        short: '2 loại mặt cắt, 3 loại hình cắt & Kí hiệu nét cắt',
+        svgId: 'section',
+        notes: [
+          '<strong>Khái niệm:</strong> Dùng thể hiện cấu tạo <em>bên trong</em> vật thể. <strong>Mặt cắt</strong> = phần nằm TRÊN mặt phẳng cắt. <strong>Hình cắt</strong> = mặt cắt + hình chiếu phần vật thể còn lại SAU mặt phẳng cắt.',
+          '<strong>2 loại mặt cắt:</strong> Mặt cắt <em>chập</em> (vẽ ngay trên hình chiếu, đường bao nét liền mảnh, dùng khi đơn giản); Mặt cắt <em>rời</em> (vẽ ngoài hình chiếu, đường bao nét liền đậm, dùng khi phức tạp).',
+          '<strong>3 loại hình cắt:</strong> Toàn bộ (cắt cả vật thể); Bán phần / Một nửa / Kết hợp (vật thể đối xứng, đường phân cách là <em>nét gạch chấm mảnh</em>); Cục bộ / Riêng phần (chỉ có 1 phần phức tạp, đường giới hạn là <em>nét lượn sóng</em>).',
+          '<strong>Kí hiệu & Quy trình (3 bước):</strong> Nét cắt là <em>nét gạch dài-chấm-đậm</em> + mũi tên hướng chiếu + chữ in hoa. 3 bước: (1) Đọc bản vẽ HCVG → (2) Xác định vị trí cắt → (3) Vẽ hình cắt, mặt cắt.'
+        ]
+      },
+      {
+        id: 'b11', num: 'Bài 11', group: 'draw',
+        title: 'Hình chiếu trục đo',
+        short: 'Vuông góc đều (120°) & Xiên góc cân (90°/135°)',
+        svgId: 'axon',
+        notes: [
+          '<strong>Khái niệm:</strong> Biểu diễn đồng thời cả 3 chiều (Dài, Rộng, Cao) bằng <em>phép chiếu song song</em>. Có 3 hệ số biến dạng: p (O\'x\'), q (O\'y\'), r (O\'z\').',
+          '<strong>HCTĐ Vuông góc đều:</strong> Phương chiếu vuông góc với P; góc trục đo đều <strong>120°</strong>; hệ số biến dạng <strong>p = q = r = 1</strong>; đường tròn biến thành elip (trục dài 1,22d vuông góc với trục đo còn lại, trục ngắn 0,71d).',
+          '<strong>HCTĐ Xiên góc cân:</strong> Mặt phẳng xOz // P, phương chiếu l không vuông góc P; góc trục đo <strong>X\'O\'Z\' = 90°, X\'O\'Y\' = Y\'O\'Z\' = 135°</strong>; hệ số biến dạng <strong>p = r = 1, q = 0,5</strong>.',
+          '<strong>4 bước vẽ HCTĐ vật thể:</strong> (1) Gắn hệ trục Oxyz & phác họa → (2) Vẽ hình hộp bao ngoài theo hệ số biến dạng → (3) Vẽ các thành phần → (4) Tẩy nét phụ, đường khuất, tô đậm cạnh thấy. <strong>3 bước vẽ elip (thước elip):</strong> Xác định tâm (2) → Vẽ trục dài, ngắn (3) → Đặt thước elip và tô (1).'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. KHO SƠ ĐỒ SVG MINH HỌA TRỰC QUAN CHO CÁC CÂU HỎI HÌNH ẢNH
+    // =========================================================================
+    const DIAGRAMS = {
+      cmcn: `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
+          <div class="p-3 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent);">Hình A</span>
+            <svg viewBox="0 0 90 60" class="w-20 h-14" fill="none" stroke="var(--svg-stroke)" stroke-width="2">
+              <rect x="14" y="18" width="16" height="22" rx="3" stroke="var(--svg-accent)"/>
+              <circle cx="22" cy="12" r="5" stroke="var(--svg-accent)"/>
+              <path d="M52 24 C58 18, 68 18, 74 24" stroke="var(--svg-warm)"/>
+              <path d="M57 29 C60 26, 66 26, 69 29" stroke="var(--svg-warm)"/>
+              <circle cx="63" cy="34" r="2" fill="var(--svg-warm)" stroke="none"/>
+              <path d="M36 46 Q46 32 56 46 M64 46 L64 38" stroke="var(--svg-accent)"/>
+              <line x1="10" y1="48" x2="80" y2="48"/>
+            </svg>
+            <span class="text-[11px] text-muted">Robot + IoT nông nghiệp</span>
+          </div>
+          <div class="p-3 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent);">Hình B</span>
+            <svg viewBox="0 0 90 60" class="w-20 h-14" fill="none" stroke="var(--svg-stroke)" stroke-width="2">
+              <rect x="12" y="12" width="42" height="28" rx="3" stroke="var(--svg-accent)"/>
+              <line x1="33" y1="40" x2="33" y2="47"/><line x1="23" y1="47" x2="43" y2="47"/>
+              <rect x="60" y="14" width="18" height="33" rx="2" stroke="var(--svg-warm)"/>
+              <line x1="64" y1="21" x2="74" y2="21"/><circle cx="69" cy="38" r="2.2"/>
+            </svg>
+            <span class="text-[11px] text-muted">Máy tính điện tử</span>
+          </div>
+          <div class="p-3 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent);">Hình C</span>
+            <svg viewBox="0 0 90 60" class="w-20 h-14" fill="none" stroke="var(--svg-stroke)" stroke-width="2">
+              <path d="M22 50 L30 12 L38 50 M20 22 L40 22 M23 32 L37 32" stroke="var(--svg-accent)"/>
+              <path d="M56 50 L62 18 L68 50 M54 26 L70 26" stroke="var(--svg-warm)"/>
+              <path d="M40 22 Q47 28 54 26 M10 22 L20 22 M70 26 L82 24" stroke-dasharray="3 2"/>
+            </svg>
+            <span class="text-[11px] text-muted">Trạm & đường dây điện</span>
+          </div>
+          <div class="p-3 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent);">Hình D</span>
+            <svg viewBox="0 0 90 60" class="w-20 h-14" fill="none" stroke="var(--svg-stroke)" stroke-width="2">
+              <rect x="16" y="28" width="48" height="16" rx="2" stroke="var(--svg-accent)"/>
+              <rect x="52" y="18" width="16" height="26" stroke="var(--svg-accent)"/>
+              <rect x="22" y="18" width="7" height="10" stroke="var(--svg-warm)"/>
+              <path d="M25 15 Q32 8 44 10 Q52 12 60 8" stroke="var(--svg-warm)" stroke-dasharray="3 2"/>
+              <circle cx="25" cy="46" r="4"/><circle cx="40" cy="46" r="4"/><circle cx="58" cy="46" r="4"/>
+            </svg>
+            <span class="text-[11px] text-muted">Đầu máy hơi nước</span>
+          </div>
+        </div>
+      `,
+      lines: `
+        <div class="p-4 rounded-xl surface-subtle flex flex-col items-center gap-2">
+          <p class="text-xs font-semibold text-muted">Sơ đồ minh họa Hình 8.7 (Bạc đỡ) & Kí hiệu các nét vẽ</p>
+          <svg viewBox="0 0 360 125" class="w-full max-w-md h-auto" fill="none" stroke="var(--svg-stroke)">
+            <!-- Hình chiếu đứng có cắt cục bộ -->
+            <rect x="65" y="22" width="120" height="62" stroke-width="2.4"/>
+            <!-- Nét đứt mảnh F (lỗ khuất) -->
+            <line x1="65" y1="36" x2="185" y2="36" stroke-width="1.2" stroke-dasharray="5 3"/>
+            <line x1="65" y1="70" x2="108" y2="70" stroke-width="1.2" stroke-dasharray="5 3"/>
+            <!-- Nét gạch dài chấm mảnh E (đường tâm) -->
+            <line x1="52" y1="53" x2="198" y2="53" stroke="var(--svg-accent)" stroke-width="1.1" stroke-dasharray="12 3 2 3"/>
+            <!-- Nét lượn sóng D (giới hạn hình cắt cục bộ) -->
+            <path d="M108 84 Q112 66 126 60 Q142 54 148 36 Q162 28 185 36" stroke="var(--svg-warm)" stroke-width="1.5"/>
+            <!-- Gạch vật liệu phần cắt -->
+            <path d="M115 84 L128 70 M127 84 L141 70 M139 84 L153 70 M151 84 L165 70 M163 84 L177 70 M175 84 L185 74" stroke-width="1"/>
+            <!-- Đường gióng B & Đường kích thước A (nét liền mảnh) -->
+            <line x1="65" y1="84" x2="65" y2="108" stroke-width="1"/>
+            <line x1="185" y1="84" x2="185" y2="108" stroke-width="1"/>
+            <line x1="65" y1="102" x2="185" y2="102" stroke="var(--svg-accent)" stroke-width="1.2"/>
+            <text x="125" y="98" font-size="11" fill="var(--svg-stroke)" text-anchor="middle" stroke="none">70</text>
+            <!-- Chú thích A, D -->
+            <text x="20" y="106" font-size="11" font-weight="bold" fill="var(--svg-accent)" stroke="none">A →</text>
+            <text x="20" y="64" font-size="11" font-weight="bold" fill="var(--svg-warm)" stroke="none">D (lượn sóng)</text>
+            <!-- Hình chiếu cạnh + Đường tâm I -->
+            <circle cx="285" cy="53" r="31" stroke-width="2.4"/>
+            <circle cx="285" cy="53" r="17" stroke-width="2"/>
+            <line x1="244" y1="53" x2="326" y2="53" stroke="var(--svg-accent)" stroke-width="1.1" stroke-dasharray="12 3 2 3"/>
+            <line x1="285" y1="14" x2="285" y2="92" stroke="var(--svg-accent)" stroke-width="1.1" stroke-dasharray="12 3 2 3"/>
+            <text x="308" y="20" font-size="11" font-weight="bold" fill="var(--svg-accent)" stroke="none">← I (trục tâm)</text>
+          </svg>
+        </div>
+      `,
+      ortho: `
+        <div class="p-4 rounded-xl surface-subtle flex flex-col items-center gap-2">
+          <p class="text-xs font-semibold text-muted">Sơ đồ Phương pháp chiếu góc thứ nhất (Vị trí các hình chiếu A, B, C & kích thước)</p>
+          <svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none" stroke="var(--svg-stroke)">
+            <!-- Đường trục tọa độ Ox, Oz -->
+            <line x1="20" y1="92" x2="340" y2="92" stroke-width="1.4"/>
+            <line x1="180" y1="10" x2="180" y2="165" stroke-width="1.4"/>
+            <line x1="180" y1="92" x2="255" y2="165" stroke="var(--svg-warm)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="186" y="88" font-size="10" fill="var(--svg-stroke)" stroke="none">O</text>
+            <text x="24" y="88" font-size="10" fill="var(--svg-stroke)" stroke="none">x</text>
+            <text x="168" y="20" font-size="10" fill="var(--svg-stroke)" stroke="none">z</text>
+            <text x="220" y="118" font-size="10" fill="var(--svg-warm)" stroke="none">45°</text>
+            <!-- Hình chiếu đứng A (trên trái) -->
+            <path d="M72 28 H108 V62 H138 V78 H72 Z" stroke-width="2.2" fill="var(--accent-soft)"/>
+            <line x1="72" y1="44" x2="108" y2="44" stroke-width="1.5"/>
+            <text x="42" y="56" font-size="12" font-weight="bold" fill="var(--svg-accent)" stroke="none">A</text>
+            <text x="105" y="22" font-size="9.5" fill="var(--svg-stroke)" text-anchor="middle" stroke="none">Đứng (Dài × Cao)</text>
+            <!-- Hình chiếu bằng B (dưới A) -->
+            <rect x="72" y="114" width="66" height="40" stroke-width="2.2" fill="var(--accent-2-soft)"/>
+            <line x1="108" y1="114" x2="108" y2="154" stroke-width="1.6"/>
+            <text x="42" y="138" font-size="12" font-weight="bold" fill="var(--svg-accent)" stroke="none">B</text>
+            <text x="105" y="168" font-size="9.5" fill="var(--svg-stroke)" text-anchor="middle" stroke="none">Bằng (Dài × Rộng)</text>
+            <!-- Hình chiếu cạnh C (bên phải A) -->
+            <path d="M235 28 H266 L282 44 V78 H235 Z" stroke-width="2.2" fill="var(--accent-soft)"/>
+            <line x1="235" y1="62" x2="282" y2="62" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="212" y="56" font-size="12" font-weight="bold" fill="var(--svg-accent)" stroke="none">C</text>
+            <text x="258" y="22" font-size="9.5" fill="var(--svg-stroke)" text-anchor="middle" stroke="none">Cạnh (m=Rộng, n=Cao)</text>
+            <!-- Đường gióng mờ -->
+            <line x1="72" y1="78" x2="72" y2="114" stroke="var(--svg-accent)" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <line x1="138" y1="78" x2="138" y2="114" stroke="var(--svg-accent)" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <line x1="108" y1="28" x2="235" y2="28" stroke="var(--svg-accent)" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <line x1="138" y1="78" x2="235" y2="78" stroke="var(--svg-accent)" stroke-width="0.8" stroke-dasharray="3 2"/>
+          </svg>
+        </div>
+      `,
+      section: `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center text-xs">
+          <div class="p-3.5 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent-2);">Mặt cắt rời (vẽ ngoài — nét liền đậm)</span>
+            <svg viewBox="0 0 180 85" class="w-40 h-20" fill="none" stroke="var(--svg-stroke)">
+              <rect x="20" y="10" width="140" height="22" stroke-width="1.8"/>
+              <line x1="10" y1="21" x2="170" y2="21" stroke="var(--svg-accent)" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+              <line x1="90" y1="4" x2="90" y2="38" stroke="var(--svg-warm)" stroke-width="2" stroke-dasharray="8 2 2 2"/>
+              <path d="M90 46 A16 16 0 1 0 106 62 L98 62 L98 56 L104 56 A16 16 0 0 0 90 46 Z" stroke-width="2.4" fill="var(--accent-soft)"/>
+            </svg>
+            <span class="text-[11px] text-muted">Dùng khi hình dạng mặt cắt phức tạp</span>
+          </div>
+          <div class="p-3.5 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent);">Mặt cắt chập (vẽ trên hình chiếu — nét liền mảnh)</span>
+            <svg viewBox="0 0 180 85" class="w-40 h-20" fill="none" stroke="var(--svg-stroke)">
+              <circle cx="38" cy="42" r="18" stroke-width="2"/>
+              <path d="M55 34 H145 A8 8 0 0 1 145 50 H55" stroke-width="2"/>
+              <circle cx="145" cy="42" r="4" stroke-width="1.4"/>
+              <rect x="92" y="34" width="16" height="16" stroke="var(--svg-accent)" stroke-width="1.1" fill="var(--accent-2-soft)"/>
+              <path d="M94 50 L106 34 M100 50 L108 40 M92 43 L99 34" stroke="var(--svg-accent)" stroke-width="0.9"/>
+            </svg>
+            <span class="text-[11px] text-muted">Dùng khi hình dạng mặt cắt đơn giản</span>
+          </div>
+        </div>
+      `,
+      axon: `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center text-xs">
+          <div class="p-3.5 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent-2);">HCTĐ Vuông góc đều</span>
+            <svg viewBox="0 0 180 110" class="w-40 h-24" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8">
+              <line x1="90" y1="58" x2="90" y2="12" stroke="var(--svg-accent)"/>
+              <line x1="90" y1="58" x2="42" y2="86" stroke="var(--svg-accent)"/>
+              <line x1="90" y1="58" x2="138" y2="86" stroke="var(--svg-accent)"/>
+              <text x="94" y="18" font-size="11" fill="var(--svg-stroke)" stroke="none">z'</text>
+              <text x="30" y="92" font-size="11" fill="var(--svg-stroke)" stroke="none">x'</text>
+              <text x="142" y="92" font-size="11" fill="var(--svg-stroke)" stroke="none">y'</text>
+              <text x="64" y="46" font-size="9.5" fill="var(--svg-warm)" stroke="none">120°</text>
+              <text x="100" y="46" font-size="9.5" fill="var(--svg-warm)" stroke="none">120°</text>
+              <text x="82" y="84" font-size="9.5" fill="var(--svg-warm)" stroke="none">120°</text>
+            </svg>
+            <span class="text-[11px] text-muted">p = q = r = 1 • Đều 120° • l ⊥ P</span>
+          </div>
+          <div class="p-3.5 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+            <span class="font-bold" style="color: var(--accent);">HCTĐ Xiên góc cân</span>
+            <svg viewBox="0 0 180 110" class="w-40 h-24" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8">
+              <line x1="92" y1="56" x2="92" y2="12" stroke="var(--svg-accent)"/>
+              <line x1="92" y1="56" x2="34" y2="56" stroke="var(--svg-accent)"/>
+              <line x1="92" y1="56" x2="132" y2="96" stroke="var(--svg-accent)"/>
+              <rect x="82" y="46" width="10" height="10" stroke="var(--svg-warm)" stroke-width="1"/>
+              <text x="97" y="18" font-size="11" fill="var(--svg-stroke)" stroke="none">z'</text>
+              <text x="22" y="60" font-size="11" fill="var(--svg-stroke)" stroke="none">x'</text>
+              <text x="136" y="100" font-size="11" fill="var(--svg-stroke)" stroke="none">y'</text>
+              <text x="64" y="42" font-size="9.5" fill="var(--svg-warm)" stroke="none">90°</text>
+              <text x="108" y="48" font-size="9.5" fill="var(--svg-warm)" stroke="none">135°</text>
+              <text x="62" y="82" font-size="9.5" fill="var(--svg-warm)" stroke="none">135°</text>
+            </svg>
+            <span class="text-[11px] text-muted">p = r = 1, q = 0,5 • 90°/135°/135°</span>
+          </div>
+        </div>
+      `,
+      ortho3: `
+        <div class="p-4 rounded-xl surface-subtle flex flex-col items-center gap-1.5">
+          <p class="text-xs font-semibold text-muted">Sơ đồ Phương pháp chiếu góc thứ ba (Hình 9.7 & 9.8)</p>
+          <svg viewBox="0 0 340 145" class="w-full max-w-sm h-auto" fill="none" stroke="var(--svg-stroke)">
+            <line x1="20" y1="72" x2="320" y2="72" stroke-width="1.3"/>
+            <line x1="170" y1="10" x2="170" y2="138" stroke-width="1.3"/>
+            <!-- Hình chiếu bằng B (trên phải) -->
+            <rect x="210" y="20" width="60" height="36" stroke-width="2" fill="var(--accent-2-soft)"/>
+            <text x="192" y="42" font-size="11" font-weight="bold" fill="var(--svg-accent)" stroke="none">B</text>
+            <text x="240" y="15" font-size="9" fill="var(--svg-stroke)" text-anchor="middle" stroke="none">Bằng (trên A)</text>
+            <!-- Hình chiếu đứng A (dưới phải) -->
+            <path d="M210 86 H242 V108 H270 V124 H210 Z" stroke-width="2" fill="var(--accent-soft)"/>
+            <text x="192" y="110" font-size="11" font-weight="bold" fill="var(--svg-accent)" stroke="none">A</text>
+            <text x="240" y="138" font-size="9" fill="var(--svg-stroke)" text-anchor="middle" stroke="none">Đứng (góc dưới phải)</text>
+            <!-- Hình chiếu cạnh C (bên trái A) -->
+            <path d="M84 86 H112 L126 100 V124 H84 Z" stroke-width="2" fill="var(--accent-soft)"/>
+            <line x1="84" y1="112" x2="126" y2="112" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="64" y="110" font-size="11" font-weight="bold" fill="var(--svg-accent)" stroke="none">C</text>
+            <text x="105" y="138" font-size="9" fill="var(--svg-stroke)" text-anchor="middle" stroke="none">Cạnh (bên trái A)</text>
+          </svg>
+        </div>
+      `,
+      sectionTypes: `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center text-xs">
+          <div class="p-3 rounded-xl surface-subtle flex flex-col items-center gap-1">
+            <span class="font-bold" style="color: var(--accent-2);">Hình cắt toàn bộ</span>
+            <svg viewBox="0 0 120 65" class="w-28 h-16" fill="none" stroke="var(--svg-stroke)">
+              <path d="M18 14 H36 V44 H84 V14 H102 V56 H18 Z" stroke-width="2" fill="var(--accent-soft)"/>
+              <line x1="60" y1="6" x2="60" y2="62" stroke="var(--svg-accent)" stroke-width="1" stroke-dasharray="8 2 2 2"/>
+            </svg>
+            <span class="text-[11px] text-muted">Cắt xuyên toàn bộ vật thể</span>
+          </div>
+          <div class="p-3 rounded-xl surface-subtle flex flex-col items-center gap-1">
+            <span class="font-bold" style="color: var(--accent);">Hình cắt bán phần</span>
+            <svg viewBox="0 0 120 65" class="w-28 h-16" fill="none" stroke="var(--svg-stroke)">
+              <rect x="20" y="14" width="40" height="42" stroke-width="2"/>
+              <path d="M60 14 H100 V56 H60 V42 H82 V26 H60 Z" stroke-width="2" fill="var(--accent-2-soft)"/>
+              <line x1="60" y1="6" x2="60" y2="62" stroke="var(--svg-warm)" stroke-width="1.4" stroke-dasharray="8 2 2 2"/>
+            </svg>
+            <span class="text-[11px] text-muted">1/2 chiếu + 1/2 cắt (đối xứng)</span>
+          </div>
+          <div class="p-3 rounded-xl surface-subtle flex flex-col items-center gap-1">
+            <span class="font-bold" style="color: var(--accent-2);">Hình cắt cục bộ</span>
+            <svg viewBox="0 0 120 65" class="w-28 h-16" fill="none" stroke="var(--svg-stroke)">
+              <rect x="16" y="14" width="88" height="42" stroke-width="2"/>
+              <path d="M58 14 Q62 28 74 34 Q86 40 84 56" stroke="var(--svg-warm)" stroke-width="1.6"/>
+              <rect x="74" y="24" width="30" height="16" stroke-width="1.4" fill="var(--accent-soft)"/>
+            </svg>
+            <span class="text-[11px] text-muted">Giới hạn bằng nét lượn sóng</span>
+          </div>
+        </div>
+      `
+    };
+
+    // =========================================================================
+    // 3. NGÂN HÀNG CÂU HỎI ĐẦY ĐỦ 100% TỪ BÀI 6 ĐẾN BÀI 11 (230 TN + 29 ĐS)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      // =======================================================================
+      // BÀI 6: CÁCH MẠNG CÔNG NGHIỆP — 34 TRẮC NGHIỆM (15 NB + 11 TH + 8 VD) + 8 ĐÚNG/SAI
+      // =======================================================================
+      // --- 1. NHẬN BIẾT (15 câu) ---
+      { id: 'b6-nb1', lesson: 'b6', orig: 'NB • Câu 1', type: 'mcq', q: 'Thành tựu của cách mạng công nghiệp lần thứ nhất là gì?', opts: ['Máy hơi nước của James Watt', 'Máy dệt vải của linh mục Edmund', 'Luyện thép của Henry Cort', 'Cả 3 đáp án trên'], ans: 3, exp: 'Cả máy hơi nước (James Watt), máy dệt (Edmund Cartwright) và luyện thép (Henry Cort) đều là thành tựu của CMCN lần 1.' },
+      { id: 'b6-nb2', lesson: 'b6', orig: 'NB • Câu 2', type: 'mcq', q: 'Thành tựu đạt được của cuộc cách mạng công nghiệp lần thứ nhất đã thúc đẩy sự phát triển của ngành công nghiệp nào?', opts: ['Ngành dệt may', 'Ngành luyện kim', 'Ngành giao thông', 'Cả 3 đáp án trên'], ans: 3, exp: 'CMCN lần 1 thúc đẩy mạnh mẽ cả dệt may, luyện kim và giao thông vận tải.' },
+      { id: 'b6-nb3', lesson: 'b6', orig: 'NB • Câu 3', type: 'mcq', q: 'Đặc trưng cho cuộc cách mạng công nghiệp lần thứ nhất là:', opts: ['Năng lượng điện và sản xuất hàng loạt', 'Công nghệ thông tin và tự động hóa', 'Động cơ hơi nước và cơ giới hóa', 'Công nghệ số và trí tuệ nhân tạo'], ans: 2, exp: 'CMCN 1.0 gắn với động cơ hơi nước và cơ giới hóa.' },
+      { id: 'b6-nb4', lesson: 'b6', orig: 'NB • Câu 4', type: 'mcq', q: 'Đặc trưng cho cuộc cách mạng công nghiệp lần thứ hai là:', opts: ['Năng lượng điện và sản xuất hàng loạt', 'Động cơ hơi nước và cơ giới hóa', 'Công nghệ thông tin và tự động hóa', 'Công nghệ số và trí tuệ nhân tạo'], ans: 0, exp: 'CMCN 2.0 gắn với năng lượng điện và dây chuyền sản xuất hàng loạt.' },
+      { id: 'b6-nb5', lesson: 'b6', orig: 'NB • Câu 5', type: 'mcq', q: 'Đặc trưng cho cuộc cách mạng công nghiệp lần thứ ba là:', opts: ['Động cơ hơi nước và cơ giới hóa', 'Công nghệ thông tin và tự động hóa', 'Năng lượng điện và sản xuất hàng loạt', 'Công nghệ số và trí tuệ nhân tạo'], ans: 1, exp: 'CMCN 3.0 gắn với máy tính, công nghệ thông tin và tự động hóa.' },
+      { id: 'b6-nb6', lesson: 'b6', orig: 'NB • Câu 6', type: 'mcq', q: 'Đặc trưng cho cuộc cách mạng công nghiệp lần thứ tư là:', opts: ['Công nghệ thông tin và tự động hóa', 'Công nghệ số và trí tuệ nhân tạo', 'Động cơ hơi nước và cơ giới hóa', 'Năng lượng điện và sản xuất hàng loạt'], ans: 1, exp: 'CMCN 4.0 gắn với công nghệ số, tính kết nối và trí tuệ nhân tạo.' },
+      { id: 'b6-nb7', lesson: 'b6', orig: 'NB • Câu 7', type: 'mcq', q: 'Lịch sử loài người đã trải qua mấy cuộc cách mạng công nghiệp?', opts: ['4', '3', '2', '1'], ans: 0, exp: 'Lịch sử loài người đã trải qua 4 cuộc cách mạng công nghiệp (1.0 đến 4.0).' },
+      { id: 'b6-nb8', lesson: 'b6', orig: 'NB • Câu 8', type: 'mcq', svg: 'cmcn', q: 'Hình ảnh nào sau đây đặc trưng cho cuộc cách mạng công nghiệp lần thứ nhất?', opts: ['Hình A (Robot + IoT nông nghiệp)', 'Hình B (Máy tính điện tử)', 'Hình C (Trạm & đường dây điện)', 'Hình D (Đầu máy xe lửa hơi nước)'], ans: 3, exp: 'Hình D (đầu máy hơi nước) đặc trưng cho CMCN lần thứ nhất.' },
+      { id: 'b6-nb9', lesson: 'b6', orig: 'NB • Câu 9', type: 'mcq', svg: 'cmcn', q: 'Dựa vào các hình ảnh ở câu 8. Hãy cho biết, hình ảnh nào đặc trưng cho cuộc cách mạng công nghiệp lần thứ hai?', opts: ['A', 'C', 'B', 'D'], ans: 1, exp: 'Hình C (hệ thống điện năng) đặc trưng cho CMCN lần thứ hai.' },
+      { id: 'b6-nb10', lesson: 'b6', orig: 'NB • Câu 10', type: 'mcq', svg: 'cmcn', q: 'Dựa vào các hình ảnh ở câu 8. Hãy cho biết, hình ảnh nào đặc trưng cho cuộc cách mạng công nghiệp lần thứ 3?', opts: ['B', 'A', 'C', 'D'], ans: 0, exp: 'Hình B (máy tính điện tử) đặc trưng cho CMCN lần thứ ba.' },
+      { id: 'b6-nb11', lesson: 'b6', orig: 'NB • Câu 11', type: 'mcq', q: 'Cuộc cách mạng công nghiệp lần thứ nhất diễn ra khi nào?', opts: ['Cuối thế kỉ XVIII', 'Đầu thế kỉ XVIII', 'Giữa thế kỉ XVIII', 'Không xác định'], ans: 0, exp: 'Theo SGK Công nghệ 10 (KNTT), CMCN lần 1 diễn ra vào nửa cuối (cuối) thế kỉ XVIII.' },
+      { id: 'b6-nb12', lesson: 'b6', orig: 'NB • Câu 12', type: 'mcq', q: 'Cách mạng công nghiệp lần thứ tư có mấy đặc trưng cơ bản?', opts: ['3', '4', '2', '1'], ans: 0, exp: 'Gồm 3 đặc trưng cơ bản: Công nghệ số, Tính kết nối, Trí thông minh nhân tạo.' },
+      { id: 'b6-nb13', lesson: 'b6', orig: 'NB • Câu 13', type: 'mcq', q: 'Đặc trưng cơ bản của cách mạng công nghiệp lần thứ tư là:', opts: ['Công nghệ số', 'Tính kết nối', 'Trí thông minh nhân tạo', 'Cả 3 đáp án trên'], ans: 3, exp: 'Cả 3 yếu tố trên đều là đặc trưng cơ bản của CMCN 4.0.' },
+      { id: 'b6-nb14', lesson: 'b6', orig: 'NB • Câu 14', type: 'mcq', svg: 'cmcn', q: 'Dựa vào các hình ảnh ở câu 8. Hãy cho biết, hình ảnh nào đặc trưng cho cuộc cách mạng công nghiệp lần thứ 4?', opts: ['C', 'A', 'D', 'B'], ans: 1, exp: 'Hình A (robot AI + cảm biến IoT nông nghiệp thông minh) đặc trưng cho CMCN 4.0.' },
+      { id: 'b6-nb15', lesson: 'b6', orig: 'NB • Câu 15', type: 'mcq', q: 'Đặc trưng của cách mạng công nghiệp lần thứ ba là:', opts: ['Công nghệ thông tin', 'Tự động hóa', 'Cả A và B đều đúng', 'Cả A và B đều sai'], ans: 2, exp: 'CMCN lần 3 đặc trưng bởi công nghệ thông tin và tự động hóa.' },
+
+      // --- 2. THÔNG HIỂU (11 câu) ---
+      { id: 'b6-th1', lesson: 'b6', orig: 'TH • Câu 1', type: 'mcq', q: 'Thời gian diễn ra cuộc cách mạng lần thứ ba là:', opts: ['Nửa cuối thế kỉ XVIII', 'Những năm 70 của thế kỉ XX', 'Nửa cuối thế kỉ XIX', 'Những năm đầu thế kỉ XXI'], ans: 1, exp: 'CMCN lần thứ ba bắt đầu từ những năm 70 của thế kỉ XX.' },
+      { id: 'b6-th2', lesson: 'b6', orig: 'TH • Câu 2', type: 'mcq', q: 'Có mấy phát minh quan trọng, nổi bật cho cuộc cách mạng công nghiệp lần thứ hai?', opts: ['1', '2', '4', '3'], ans: 3, exp: '3 phát minh nổi bật trong SGK: Điện thoại (1875), Đèn sợi đốt (1880), Máy điện xoay chiều (1887).' },
+      { id: 'b6-th3', lesson: 'b6', orig: 'TH • Câu 3', type: 'mcq', q: 'Thời gian diễn ra cuộc cách mạng lần thứ nhất là:', opts: ['Nửa cuối thế kỉ XVIII', 'Nửa cuối thế kỉ XIX', 'Những năm 70 của thế kỉ XX', 'Những năm đầu thế kỉ XXI'], ans: 0, exp: 'CMCN lần thứ nhất diễn ra vào nửa cuối thế kỉ XVIII.' },
+      { id: 'b6-th4', lesson: 'b6', orig: 'TH • Câu 4', type: 'mcq', q: 'Điện thoại phát minh vào năm nào?', opts: ['1880.', '1887.', '1875.', 'Đáp án khác.'], ans: 2, exp: 'Theo mốc thời gian trong SGK/Đề cương: Điện thoại phát minh năm 1875.' },
+      { id: 'b6-th5', lesson: 'b6', orig: 'TH • Câu 5', type: 'mcq', q: 'Có mấy cuộc cách mạng công nghiệp?', opts: ['2.', '3.', '4.', '5.'], ans: 2, exp: 'Có 4 cuộc cách mạng công nghiệp.' },
+      { id: 'b6-th6', lesson: 'b6', orig: 'TH • Câu 6', type: 'mcq', q: 'Máy điện xoay chiều phát minh vào năm nào?', opts: ['1887.', '1880.', '1875.', 'Đáp án khác.'], ans: 0, exp: 'Máy điện xoay chiều được phát minh năm 1887.' },
+      { id: 'b6-th7', lesson: 'b6', orig: 'TH • Câu 7', type: 'mcq', q: 'Thời gian diễn ra cuộc cách mạng lần thứ hai là:', opts: ['Nửa cuối thế kỉ XIX.', 'Nửa cuối thế kỉ XVIII.', 'Những năm 70 của thế kỉ XX.', 'Những năm đầu thế kỉ XXI.'], ans: 0, exp: 'CMCN lần thứ hai diễn ra vào nửa cuối thế kỉ XIX.' },
+      { id: 'b6-th8', lesson: 'b6', orig: 'TH • Câu 8', type: 'mcq', q: 'Nội dung của cuộc cách mạng công nghiệp lần thứ nhất là:', opts: ['Cuộc cách mạng về sản xuất thông minh dựa trên công nghệ số.', 'Sự xuất hiện của máy tính, công nghệ thông tin và mạng truyền thông Internet.', 'Sự thay đổi từ sản xuất đơn lẻ sang sản xuất hàng loạt bằng máy móc chạy bằng năng lượng điện.', 'Gắn liền với ứng dụng các thành tựu khoa học, kĩ thuật vào sản xuất và đời sống.'], ans: 3, exp: 'A là 4.0, B là 3.0, C là 2.0 → D là nội dung của CMCN lần thứ nhất.' },
+      { id: 'b6-th9', lesson: 'b6', orig: 'TH • Câu 9', type: 'mcq', q: 'Đèn sợi đốt phát minh vào năm nào?', opts: ['1875.', '1880.', '1887.', 'Đáp án khác.'], ans: 1, exp: 'Đèn sợi đốt phát minh năm 1880.' },
+      { id: 'b6-th10', lesson: 'b6', orig: 'TH • Câu 10', type: 'mcq', q: 'Vai trò của cuộc cách mạng công nghiệp lần thứ nhất?', opts: ['Làm tăng năng suất lao động.', 'Làm tăng sản lượng hàng hóa.', 'Thúc đẩy sự phát triển các ngành công nghiệp.', 'Cả 3 đáp án trên'], ans: 3, exp: 'Cả 3 đều là vai trò quan trọng của CMCN lần 1.' },
+      { id: 'b6-th11', lesson: 'b6', orig: 'TH • Câu 11', type: 'mcq', q: 'Đâu là phát minh nổi bật cho cuộc cách mạng công nghiệp lần thứ hai?', opts: ['Điện thoại.', 'Đèn sợi đốt.', 'Máy điện xoay chiều.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả 3 đều là phát minh nổi bật của CMCN lần 2.' },
+
+      // --- 3. VẬN DỤNG (8 câu) ---
+      { id: 'b6-vd1', lesson: 'b6', orig: 'VD • Câu 1', type: 'mcq', q: 'Năng lượng nào có vai trò quan trọng trong cuộc cách mạng lần thứ 2?', opts: ['Năng lượng gió.', 'Năng lượng điện.', 'Năng lượng ánh sáng.', 'Đáp án khác.'], ans: 1, exp: 'Năng lượng điện là động lực trung tâm của CMCN 2.0.' },
+      { id: 'b6-vd2', lesson: 'b6', orig: 'VD • Câu 2', type: 'mcq', q: 'Cho biết: Động cơ hơi nước do James Watt sáng chế vào năm nào?', opts: ['1784.', '1874.', '1984.', '1794.'], ans: 0, exp: 'James Watt hoàn thiện động cơ hơi nước năm 1784.' },
+      { id: 'b6-vd3', lesson: 'b6', orig: 'VD • Câu 3', type: 'mcq', q: 'Đâu là vai trò của cách mạng công nghiệp lần thứ nhất?', opts: ['Tăng năng suất lao động, tăng sản lượng hàng hóa.', 'Tăng sản lượng hàng hóa, thúc đẩy sự phát triển các ngành công nghiệp và đô thị hóa.', 'Chuyển phương thức sản xuất từ lao động thủ công sang sản xuất cơ khí.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả 3 ý đều nêu đúng vai trò của CMCN lần 1.' },
+      { id: 'b6-vd4', lesson: 'b6', orig: 'VD • Câu 4', type: 'mcq', q: 'Sự xuất hiện của yếu tố nào là đặc điểm của cuộc cách mạng công nghiệp lần thứ 3?', opts: ['Máy tính.', 'Công nghệ thông tin.', 'Mạng truyền thông Internet.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Bộ ba máy tính, CNTT và Internet là dấu ấn của CMCN lần 3.' },
+      { id: 'b6-vd5', lesson: 'b6', orig: 'VD • Câu 5', type: 'mcq', q: 'Cho biết: Máy dệt của Edmund Cartwright được phát minh vào thời gian nào?', opts: ['1785.', '1878.', '1875.', '1675.'], ans: 0, exp: 'Máy dệt chạy bằng sức nước/hơi nước của Edmund Cartwright ra đời năm 1785.' },
+      { id: 'b6-vd6', lesson: 'b6', orig: 'VD • Câu 6', type: 'mcq', q: 'Trong cuộc cách mạng công nghiệp lần thứ hai, sự phát triển của ngành nghề / công nghệ nào tạo nên một bước phát triển mới trong công nghiệp?', opts: ['Động cơ đốt trong.', 'Động cơ điện.', 'Điện tín, điện thoại.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả động cơ đốt trong, động cơ điện và điện tín/điện thoại đều tạo bước nhảy vọt ở CMCN lần 2.' },
+      { id: 'b6-vd7', lesson: 'b6', orig: 'VD • Câu 7', type: 'mcq', q: 'Đâu là đặc điểm của cách mạng công nghiệp lần thứ 3?', opts: ['Quy mô và sự ảnh hưởng của cách mạng công nghiệp lần thứ ba đã mang tính toàn cầu, tạo cơ hội cho các nước chậm phát triển.', 'Công nghệ tự động hóa đưa sản xuất công nghiệp phát triển đến mức độ cao làm tăng năng suất, chất lượng hàng hóa.', 'Cả A và B đúng.', 'Đáp án khác.'], ans: 2, exp: 'Cả hai ý đều đúng với đặc điểm của CMCN lần 3.' },
+      { id: 'b6-vd8', lesson: 'b6', orig: 'VD • Câu 8', type: 'mcq', q: 'Máy kéo sợi được phát minh vào thời gian nào?', opts: ['1785.', '1765.', '1764.', '1758.'], ans: 2, exp: 'Máy kéo sợi Gien-ni được phát minh năm 1764.' },
+
+      // --- PHẦN 2. ĐÚNG SAI BÀI 6 (8 câu) ---
+      {
+        id: 'b6-tf1', lesson: 'b6', orig: 'ĐS • Câu 1', type: 'tf',
+        title: 'Trong buổi học môn Công nghệ, nhóm học sinh nhận định về Cuộc cách mạng công nghiệp lần thứ tư (4.0):',
+        items: [
+          { key: 'a', text: 'Cuộc cách mạng công nghiệp 4.0 gắn liền với sự phát triển của công nghệ số, trí tuệ nhân tạo và Internet vạn vật.', ans: true, exp: 'Đúng — Đây là các nền tảng cốt lõi của 4.0.' },
+          { key: 'b', text: 'Cuộc cách mạng công nghiệp 4.0 chỉ tác động đến lĩnh vực sản xuất công nghiệp, không ảnh hưởng đến đời sống xã hội.', ans: false, exp: 'Sai — Tác động sâu rộng tới mọi mặt đời sống xã hội.' },
+          { key: 'c', text: 'Việc sử dụng robot và hệ thống tự động hóa trong nhà máy là biểu hiện của cách mạng công nghiệp 4.0.', ans: true, exp: 'Đúng — Robot thông minh và nhà máy tự động kết nối là biểu hiện rõ nét.' },
+          { key: 'd', text: 'Học sinh có thể vận dụng công nghệ số để thiết kế mô hình nhà thông minh, góp phần hiểu rõ tác động của cách mạng công nghiệp 4.0.', ans: true, exp: 'Đúng — Đây là vận dụng thực tiễn rất phù hợp.' }
+        ]
+      },
+      {
+        id: 'b6-tf2', lesson: 'b6', orig: 'ĐS • Câu 2', type: 'tf',
+        title: 'Nhóm học sinh nhận định về tác động của các cuộc cách mạng công nghiệp hiện nay:',
+        items: [
+          { key: 'a', text: 'Cuộc cách mạng công nghiệp lần thứ tư gắn liền với công nghệ số, trí tuệ nhân tạo, Internet vạn vật.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Cách mạng công nghiệp 4.0 chỉ ảnh hưởng đến lĩnh vực sản xuất, không liên quan đến giáo dục hay y tế.', ans: false, exp: 'Sai — Ảnh hưởng mạnh tới cả giáo dục thông minh, y tế từ xa...' },
+          { key: 'c', text: 'Học sinh cần trang bị kiến thức công nghệ và kỹ năng số để thích ứng với thời kỳ cách mạng công nghiệp mới.', ans: true, exp: 'Đúng.' },
+          { key: 'd', text: 'Nếu các quốc gia không đầu tư vào đổi mới sáng tạo thì vẫn có thể bắt kịp tốc độ phát triển của thế giới.', ans: false, exp: 'Sai — Không đổi mới sáng tạo sẽ nhanh chóng tụt hậu.' }
+        ]
+      },
+      {
+        id: 'b6-tf3', lesson: 'b6', orig: 'ĐS • Câu 3', type: 'tf',
+        title: 'Xác định: Thời gian cuộc cách mạng công nghiệp lần thứ hai diễn ra vào giai đoạn nào?',
+        items: [
+          { key: 'a', text: 'Nửa cuối thế kỉ XVIII.', ans: false, exp: 'Sai — Đây là thời gian của CMCN lần 1.' },
+          { key: 'b', text: 'Nửa cuối thế kỉ XIX.', ans: true, exp: 'Đúng — CMCN lần 2 diễn ra vào nửa cuối thế kỉ XIX.' },
+          { key: 'c', text: 'Nửa đầu thế kỉ XVIII.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Nửa đầu thế kỉ XIX.', ans: false, exp: 'Sai.' }
+        ]
+      },
+      {
+        id: 'b6-tf4', lesson: 'b6', orig: 'ĐS • Câu 4', type: 'tf',
+        title: 'Cho biết: Cuộc cách mạng công nghiệp lần thứ ba bắt đầu vào giai đoạn nào?',
+        items: [
+          { key: 'a', text: 'Nửa đầu thế kỉ XIX.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Nửa đầu thế kỉ XVIII.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Những năm 70 của thế kỉ XX.', ans: true, exp: 'Đúng — Mốc chuẩn trong SGK cho CMCN lần 3.' },
+          { key: 'd', text: 'Những năm 30 của thế kỉ XX.', ans: false, exp: 'Sai.' }
+        ]
+      },
+      {
+        id: 'b6-tf5', lesson: 'b6', orig: 'ĐS • Câu 5', type: 'tf',
+        title: 'Nội dung của cuộc cách mạng công nghiệp lần thứ hai là:',
+        items: [
+          { key: 'a', text: 'Sự thay đổi từ sản xuất đơn lẻ sang sản xuất hàng loạt bằng máy móc chạy bằng năng lượng điện.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Gắn liền với ứng dụng các thành tựu khoa học, kĩ thuật vào sản xuất và đời sống.', ans: false, exp: 'Sai — Đây là mô tả của CMCN lần 1.' },
+          { key: 'c', text: 'Sự xuất hiện của máy tính, công nghệ thông tin và mạng truyền thông Internet.', ans: false, exp: 'Sai — Đây là CMCN lần 3.' },
+          { key: 'd', text: 'Cuộc cách mạng về sản xuất thông minh dựa trên nền tảng là sự đột phá của công nghệ số.', ans: false, exp: 'Sai — Đây là CMCN lần 4.' }
+        ]
+      },
+      {
+        id: 'b6-tf6', lesson: 'b6', orig: 'ĐS • Câu 6', type: 'tf',
+        title: 'Theo kiến thức đã học, nội dung của cuộc cách mạng công nghiệp lần thứ tư là:',
+        items: [
+          { key: 'a', text: 'Cuộc cách mạng về sản xuất thông minh dựa trên những thành tựu trong CNTT, công nghệ sinh học,... với nền tảng là sự đột phá của công nghệ số.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Gắn liền với ứng dụng các thành tựu khoa học, kĩ thuật vào sản xuất và đời sống.', ans: false, exp: 'Sai — Đây là CMCN lần 1.' },
+          { key: 'c', text: 'Sự thay đổi từ sản xuất đơn lẻ sang sản xuất hàng loạt bằng máy móc chạy bằng năng lượng điện.', ans: false, exp: 'Sai — Đây là CMCN lần 2.' },
+          { key: 'd', text: 'Sự xuất hiện của máy tính, công nghệ thông tin và mạng truyền thông Internet.', ans: false, exp: 'Sai — Đây là CMCN lần 3.' }
+        ]
+      },
+      {
+        id: 'b6-tf7', lesson: 'b6', orig: 'ĐS • Câu 7', type: 'tf',
+        title: 'Thời gian diễn ra cuộc cách mạng công nghiệp lần thứ tư là:',
+        items: [
+          { key: 'a', text: 'Nửa cuối thế kỉ XVIII.', ans: false, exp: 'Sai — CMCN lần 1.' },
+          { key: 'b', text: 'Những năm đầu thế kỉ XXI.', ans: true, exp: 'Đúng — CMCN 4.0 diễn ra từ những năm đầu thế kỉ XXI.' },
+          { key: 'c', text: 'Nửa cuối thế kỉ XIX.', ans: false, exp: 'Sai — CMCN lần 2.' },
+          { key: 'd', text: 'Những năm 70 của thế kỉ XX.', ans: false, exp: 'Sai — CMCN lần 3.' }
+        ]
+      },
+      {
+        id: 'b6-tf8', lesson: 'b6', orig: 'ĐS • Câu 8', type: 'tf',
+        title: 'Theo kiến thức đã học, nội dung của cuộc cách mạng công nghiệp lần thứ ba là:',
+        items: [
+          { key: 'a', text: 'Gắn liền với ứng dụng các thành tựu khoa học, kĩ thuật vào sản xuất và đời sống.', ans: false, exp: 'Sai — CMCN lần 1.' },
+          { key: 'b', text: 'Sự xuất hiện của máy tính, công nghệ thông tin và mạng truyền thông Internet.', ans: true, exp: 'Đúng — Nội dung trọng tâm của CMCN lần 3.' },
+          { key: 'c', text: 'Sự thay đổi từ sản xuất đơn lẻ sang sản xuất hàng loạt bằng máy móc chạy bằng năng lượng điện.', ans: false, exp: 'Sai — CMCN lần 2.' },
+          { key: 'd', text: 'Cuộc cách mạng về sản xuất thông minh dựa trên nền tảng là sự đột phá của công nghệ số.', ans: false, exp: 'Sai — CMCN lần 4.' }
+        ]
+      },
+
+      // =======================================================================
+      // BÀI 7: NGÀNH NGHỀ KĨ THUẬT, CÔNG NGHỆ — 36 TN (15 NB + 15 TH + 6 VD) + 4 ĐS
+      // =======================================================================
+      // --- 1. NHẬN BIẾT (15 câu) ---
+      { id: 'b7-nb1', lesson: 'b7', orig: 'NB • Câu 1', type: 'mcq', q: 'Khái niệm ngành nghề kĩ thuật, công nghệ:', opts: ['Là ngành nghề thuộc lĩnh vực kĩ thuật, công nghệ.', 'Là ngành nghề thuộc lĩnh vực nông nghiệp, lâm nghiệp.', 'Là ngành nghề thuộc lĩnh vực nghiên cứu khoa học.', 'Cả 3 ý trên.'], ans: 0, exp: 'Ngành nghề kĩ thuật, công nghệ là các ngành nghề thuộc lĩnh vực kĩ thuật, công nghệ.' },
+      { id: 'b7-nb2', lesson: 'b7', orig: 'NB • Câu 2', type: 'mcq', q: 'Vai trò của ngành nghề kĩ thuật, công nghệ:', opts: ['Trực tiếp tạo ra của cải, phát triển kinh tế.', 'Tạo ra các dịch vụ phục vụ, nâng cao chất lượng cuộc sống.', 'Phục vụ nghiên cứu, liên tục cải tiến sản phẩm, đem lại cho con người cuộc sống văn minh, hiện đại.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 ý đều là vai trò quan trọng của ngành nghề kĩ thuật, công nghệ.' },
+      { id: 'b7-nb3', lesson: 'b7', orig: 'NB • Câu 3', type: 'mcq', q: 'Hiện nay, người lao động được đào tạo có sự thay đổi về mặt nào?', opts: ['Tăng về số lượng và chất lượng', 'Tăng về số lượng', 'Tăng về chất lượng', 'Không có sự thay đổi'], ans: 0, exp: 'Đội ngũ lao động kĩ thuật ngày càng tăng cả về số lượng lẫn chất lượng.' },
+      { id: 'b7-nb4', lesson: 'b7', orig: 'NB • Câu 4', type: 'mcq', q: 'Hiện nay, trình độ lao động của nước ta đáp ứng nhu cầu:', opts: ['Lao động trong nước', 'Xuất khẩu lao động', 'Cả A và B đều đúng', 'Cả A và B đều sai'], ans: 2, exp: 'Đáp ứng cả thị trường lao động trong nước và xuất khẩu lao động.' },
+      { id: 'b7-nb5', lesson: 'b7', orig: 'NB • Câu 5', type: 'mcq', q: 'Nhu cầu lao động trong lĩnh vực kĩ thuật, công nghệ hiện nay ra sao?', opts: ['Ổn định', 'Ngày càng lớn', 'Ngày càng giảm', 'Không xác định'], ans: 1, exp: 'Nhu cầu nhân lực kĩ thuật, công nghệ ngày càng lớn.' },
+      { id: 'b7-nb6', lesson: 'b7', orig: 'NB • Câu 6', type: 'mcq', q: 'Điều gì làm thị trường lao động thay đổi?', opts: ['Quá trình công nghiệp hóa', 'Quá trình hiện đại hóa', 'Quá trình hội nhập quốc tế', 'Cả 3 đáp án trên'], ans: 3, exp: 'Cả 3 quá trình đều tác động mạnh làm thay đổi thị trường lao động.' },
+      { id: 'b7-nb7', lesson: 'b7', orig: 'NB • Câu 7', type: 'mcq', q: 'Đối với vị trí công nhân kĩ thuật, cần đảm bảo yêu cầu nào sau đây?', opts: ['Có kĩ năng thực hành nghề vững vàng', 'Có khả năng làm việc độc lập và theo nhóm', 'Cả A và B đều đúng', 'Cả A và B đều sai'], ans: 2, exp: 'Công nhân kĩ thuật cần vững tay nghề thực hành và làm việc độc lập/nhóm tốt.' },
+      { id: 'b7-nb8', lesson: 'b7', orig: 'NB • Câu 8', type: 'mcq', q: 'Căn cứ đầu tiên để lựa chọn nghề nghiệp trong lĩnh vực công nghệ là:', opts: ['Xem xét triển vọng nghề nghiệp trong lĩnh vực kĩ thuật, công nghệ.', 'Xem xét các yêu cầu của thị trường lao động.', 'Xem xét khả năng và kết quả học tập ở các môn.', 'Xác định vị trí việc làm trong tương lai phù hợp với khả năng.'], ans: 0, exp: 'Căn cứ đầu tiên: xem xét triển vọng nghề nghiệp trong lĩnh vực kĩ thuật, công nghệ.' },
+      { id: 'b7-nb9', lesson: 'b7', orig: 'NB • Câu 9', type: 'mcq', q: 'Phân loại một số ngành nghề kĩ thuật, công nghệ (gồm mấy nhóm chính)?', opts: ['1.', '2.', '3.', '4.'], ans: 1, exp: 'Chia làm 2 nhóm chính: Cơ khí và Điện, điện tử, viễn thông.' },
+      { id: 'b7-nb10', lesson: 'b7', orig: 'NB • Câu 10', type: 'mcq', q: 'Khái niệm nghề thuộc ngành cơ khí:', opts: ['Là nhóm ngành đào tạo tập trung vào việc áp dụng các nguyên lí của toán học và khoa học.', 'Thiết kế, phát triển và đánh giá vận hành các hệ thống thiết bị cơ khí.', 'Được sử dụng trong các hệ thống chế tạo và lắp ráp chuyên dụng.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 ý ghép lại thành khái niệm đầy đủ của nghề thuộc ngành cơ khí.' },
+      { id: 'b7-nb11', lesson: 'b7', orig: 'NB • Câu 11', type: 'mcq', q: 'Khái niệm nghề thuộc ngành điện, điện tử và viễn thông:', opts: ['Là nhóm ngành đào tạo tập trung vào việc áp dụng các nguyên lí của toán học và khoa học để thiết kế, phát triển và đánh giá vận hành hệ thống điện, điện tử và viễn thông.', 'Là nhóm ngành thiết kế, phát triển và đánh giá vận hành các hệ thống thiết bị cơ khí.', 'Sử dụng trong các hệ thống chế tạo và lắp ráp chuyên dụng.', 'Cả 3 ý trên.'], ans: 0, exp: 'B và C là mô tả của ngành cơ khí; A là định nghĩa ngành điện, điện tử và viễn thông.' },
+      { id: 'b7-nb12', lesson: 'b7', orig: 'NB • Câu 12', type: 'mcq', q: 'Người lao động thuộc ngành cơ khí là:', opts: ['Người trực tiếp tham gia thiết kế, lắp ráp, phân tích, đánh giá, vận hành, sửa chữa, bảo trì, bảo dưỡng, đề xuất sáng kiến cải tiến thiết bị máy móc,... thuộc cơ khí.', 'Người có khả năng thiết kế, xây dựng, vận hành, bảo trì hệ thống điện, điện tử và viễn thông.', 'Họ có thể tiếp cận, khai thác các sản phẩm, giải pháp kĩ thuật trong lĩnh vực điện, điện tử và viễn thông.', 'Cả 3 ý trên.'], ans: 0, exp: 'B và C thuộc ngành điện – điện tử; A là mô tả người lao động ngành cơ khí.' },
+      { id: 'b7-nb13', lesson: 'b7', orig: 'NB • Câu 13', type: 'mcq', q: 'Người lao động thuộc ngành điện, điện tử và viễn thông là:', opts: ['Người có khả năng thiết kế, xây dựng, vận hành, sử dụng, bảo trì hệ thống điện, điện tử và thiết bị viễn thông.', 'Họ có thể tiếp cận, khai thác các sản phẩm, giải pháp kĩ thuật, công nghệ tiên tiến trong lĩnh vực điện, điện tử và viễn thông.', 'Cả A và B đều đúng.', 'Cả A và B đều sai.'], ans: 2, exp: 'Cả A và B đều mô tả đầy đủ năng lực của người lao động ngành điện, điện tử và viễn thông.' },
+      { id: 'b7-nb14', lesson: 'b7', orig: 'NB • Câu 14', type: 'mcq', q: 'Khi lựa chọn nghề nghiệp trong lĩnh vực kĩ thuật công nghệ, cần xem xét yêu cầu của thị trường lao động về mặt nào?', opts: ['Vị trí việc làm', 'Chuyên ngành đào tạo', 'Kĩ năng nghề nghiệp', 'Cả 3 đáp án trên'], ans: 3, exp: 'Cần xem xét đầy đủ cả vị trí việc làm, chuyên ngành đào tạo và kĩ năng nghề nghiệp.' },
+      { id: 'b7-nb15', lesson: 'b7', orig: 'NB • Câu 15', type: 'mcq', q: 'Khi lựa chọn nghề nghiệp trong lĩnh vực kĩ thuật công nghệ, cần xem xét khả năng và kết quả học tập ở môn học nào?', opts: ['Toán.', 'Vật lý.', 'Công nghệ.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cần xem xét khả năng ở các môn Toán, Vật lí, Công nghệ (cùng Hóa học, Tin học).' },
+
+      // --- 2. THÔNG HIỂU (15 câu) ---
+      { id: 'b7-th1', lesson: 'b7', orig: 'TH • Câu 1', type: 'mcq', q: 'Chọn ý đúng: Nhu cầu vị trí việc làm trong lĩnh vực kĩ thuật, công nghệ ngày càng ..(1).. nhưng yêu cầu đối với người lao động cũng ngày càng ..(2)..', opts: ['lớn, cao.', 'lớn, nhỏ.', 'nhỏ, nhỏ.', 'nhỏ, cao.'], ans: 0, exp: 'Nhu cầu việc làm ngày càng LỚN và yêu cầu đối với người lao động ngày càng CAO.' },
+      { id: 'b7-th2', lesson: 'b7', orig: 'TH • Câu 2', type: 'mcq', q: 'Hãy cho biết: Triển vọng thị trường lao động của nước ta đang có xu hướng phát triển mạnh về lĩnh vực nào?', opts: ['Kĩ thuật.', 'Công nghệ.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Phát triển mạnh ở cả hai lĩnh vực kĩ thuật và công nghệ.' },
+      { id: 'b7-th3', lesson: 'b7', orig: 'TH • Câu 3', type: 'mcq', q: 'Đâu là yêu cầu kĩ sư cần đáp ứng trong lĩnh vực kĩ thuật, công nghệ?', opts: ['Thông thạo ngoại ngữ, có khả năng giao tiếp chuyên ngành kĩ thuật, công nghệ.', 'Buộc phải có khả năng làm việc độc lập không yêu cầu về làm việc nhóm.', 'Có kĩ năng thực hành nghề vững vàng.', 'Cả 3 đáp án trên.'], ans: 0, exp: 'B sai vì kĩ sư cần làm việc cả độc lập lẫn theo nhóm; C là yêu cầu đặc trưng của công nhân kĩ thuật → A đúng.' },
+      { id: 'b7-th4', lesson: 'b7', orig: 'TH • Câu 4', type: 'mcq', q: 'Cho biết: Người lao động thuộc ngành cơ khí có thể làm tại đâu?', opts: ['Trường học.', 'Các viện nghiên cứu.', 'Nhà máy sản xuất, công ti, cơ sở sản xuất, doanh nghiệp, kinh doanh.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Có thể làm ở trường học, viện nghiên cứu, nhà máy, công ti và cơ sở sản xuất.' },
+      { id: 'b7-th5', lesson: 'b7', orig: 'TH • Câu 5', type: 'mcq', q: 'Ngành nghề nào thuộc ngành cơ khí?', opts: ['Kĩ thuật lắp đặt điện và điều khiển trong công nghiệp.', 'Sửa chữa, cơ khí chế tạo.', 'Hệ thống điện.', 'Vận hành nhà máy điện gió, điện mặt trời.'], ans: 1, exp: 'Sửa chữa, cơ khí chế tạo thuộc nhóm ngành cơ khí.' },
+      { id: 'b7-th6', lesson: 'b7', orig: 'TH • Câu 6', type: 'mcq', q: 'Ngành nghề nào không là cơ khí?', opts: ['Sửa chữa.', 'Cơ khí chế tạo.', 'Kĩ thuật lắp đặt điện và điều khiển trong công nghiệp.', 'Chế tạo khuôn mẫu, hàn.'], ans: 2, exp: 'Kĩ thuật lắp đặt điện và điều khiển trong công nghiệp thuộc nhóm ngành điện – điện tử.' },
+      { id: 'b7-th7', lesson: 'b7', orig: 'TH • Câu 7', type: 'mcq', q: 'Xác định yêu cầu cần đáp ứng đối với vị trí việc làm kĩ sư?', opts: ['Sử dụng thành thạo các phần mềm ứng dụng trong thiết kế và sản xuất.', 'Có khả năng làm việc độc lập và làm việc theo nhóm.', 'Làm việc tích cực, năng động, sáng tạo.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Kĩ sư cần đáp ứng đầy đủ cả 3 yêu cầu trên.' },
+      { id: 'b7-th8', lesson: 'b7', orig: 'TH • Câu 8', type: 'mcq', q: 'Thị trường việc làm của ngành cơ khí gồm:', opts: ['Trường học.', 'Viện nghiên cứu.', 'Cơ sở sản xuất.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Gồm trường học, viện nghiên cứu và các cơ sở/nhà máy sản xuất.' },
+      { id: 'b7-th9', lesson: 'b7', orig: 'TH • Câu 9', type: 'mcq', q: 'Xác định: Người lao động thuộc ngành cơ khí là người tham gia:', opts: ['Trực tiếp tham gia thiết kế, lắp đặt, phân tích, đánh giá, vận hành, sửa chữa, bảo trì, bảo dưỡng, đề xuất sáng kiến cải tiến công nghệ, trang thiết bị.', 'Gián tiếp tham gia thiết kế, lắp đặt, phân tích, đánh giá, vận hành, sửa chữa, bảo trì, bảo dưỡng...', 'Chỉ trực tiếp tham gia thiết kế, lắp đặt, phân tích ý tưởng giải pháp cải tiến...', 'Đáp án khác.'], ans: 0, exp: 'Người lao động ngành cơ khí TRỰC TIẾP tham gia đầy đủ các khâu từ thiết kế, vận hành đến bảo trì, cải tiến.' },
+      { id: 'b7-th10', lesson: 'b7', orig: 'TH • Câu 10', type: 'mcq', q: 'Đặc điểm và môi trường làm việc của ngành cơ khí khắc nghiệt, tiềm ẩn nhiều nguy cơ gây ra tai nạn. Vì vậy, người lao động cần:', opts: ['Có sức khỏe tốt; cẩn thận, kiên trì; yêu thích công việc, đam mê máy móc và kĩ thuật.', 'Có tinh thần hợp tác tốt, khả năng làm việc theo nhóm và chịu được áp lực công việc cao.', 'Có phản ứng nhanh nhạy để xử lí tình huống trong quá trình lao động; tuân thủ tuyệt đối an toàn lao động.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 phẩm chất và kĩ năng trên đều thiết yếu đối với người làm ngành cơ khí.' },
+      { id: 'b7-th11', lesson: 'b7', orig: 'TH • Câu 11', type: 'mcq', q: 'Có nhiều ngành kĩ thuật, công nghệ được mở ra ở các trường đại học, cao đẳng đang thu hút rất nhiều sinh viên theo học vì các ngành nghề đó có đặc điểm:', opts: ['Có nhu cầu nhân lực cao, có triển vọng phát triển.', 'Góp phần công nghiệp hóa đất nước.', 'Quyết định sự phát triển kinh tế.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả 3 lý do đều tạo sức hút lớn cho các ngành kĩ thuật, công nghệ.' },
+      { id: 'b7-th12', lesson: 'b7', orig: 'TH • Câu 12', type: 'mcq', q: 'Đâu là đặc điểm và môi trường làm việc của ngành cơ khí?', opts: ['Khắc nghiệt.', 'Khắc nghiệt, tiềm ẩn nhiều nguy cơ gây ra tai nạn.', 'A và B sai.', 'Tiềm ẩn nhiều nguy cơ gây ra tai nạn.'], ans: 1, exp: 'B nêu đầy đủ cả hai vế: khắc nghiệt và tiềm ẩn nhiều nguy cơ gây tai nạn.' },
+      { id: 'b7-th13', lesson: 'b7', orig: 'TH • Câu 13', type: 'mcq', q: 'Đâu là ngành thuộc nhóm ngành điện – điện tử và viễn thông?', opts: ['Kĩ thuật lắp đặt điện và điều khiển trong công nghiệp.', 'Hệ thống điện; vận hành nhà máy điện gió.', 'Điện mặt trời.', 'Cả 3 đáp án trên đều đúng.'], ans: 3, exp: 'Cả 3 đều thuộc nhóm ngành điện, điện tử và viễn thông.' },
+      { id: 'b7-th14', lesson: 'b7', orig: 'TH • Câu 14', type: 'mcq', q: 'Xét khả năng và kết quả học tập ở môn nào để lựa chọn nghề nghiệp trong lĩnh vực kĩ thuật công nghệ cho bản thân?', opts: ['Toán, Vật lí.', 'Vật lí, Hóa học.', 'Công nghệ, Tin học,...', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Toán, Vật lí, Hóa học, Công nghệ và Tin học đều là các môn nền tảng quan trọng.' },
+      { id: 'b7-th15', lesson: 'b7', orig: 'TH • Câu 15', type: 'mcq', q: 'Cho biết nghề nghiệp trong lĩnh vực công nghiệp, thợ lắp ráp, vận hành máy móc thiết bị có xu hướng thay đổi như thế nào từ 2015 đến 2020?', opts: ['Giảm.', 'Tăng.', 'Không thay đổi.', 'Đáp án khác.'], ans: 1, exp: 'Xu hướng tăng rõ rệt từ năm 2015 đến 2020.' },
+
+      // --- 3. VẬN DỤNG (6 câu) ---
+      { id: 'b7-vd1', lesson: 'b7', orig: 'VD • Câu 1', type: 'mcq', q: 'Những lý do nào đã tạo nên triển vọng của thị trường lao động trong lĩnh vực kĩ thuật, công nghệ ở nước ta?', opts: ['Người lao động được đào tạo về chuyên môn kĩ thuật.', 'Số lượng các khu công nghiệp, khu chế xuất được xây dựng ngày càng nhiều.', 'Nhu cầu lao động trong lĩnh vực kĩ thuật, công nghệ ngày càng lớn.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả 3 yếu tố tạo nên triển vọng phát triển mạnh mẽ cho thị trường lao động kĩ thuật.' },
+      { id: 'b7-vd2', lesson: 'b7', orig: 'VD • Câu 2', type: 'mcq', q: 'Nghề nghiệp trong lĩnh vực nào có xu hướng tăng?', opts: ['Công nghiệp.', 'Thợ lắp ráp.', 'Vận hành máy móc thiết bị.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả 3 nhóm nghề trên đều có xu hướng tăng nhu cầu nhân lực.' },
+      { id: 'b7-vd3', lesson: 'b7', orig: 'VD • Câu 3', type: 'mcq', q: 'Tỉ lệ lao động làm việc trong ngành nghề nào không đổi (ổn định cao theo biểu đồ SGK)?', opts: ['Công nghiệp chế biến.', 'Chế tạo.', 'Cả A và B đều đúng.', 'Cả A và B đều sai.'], ans: 2, exp: 'Theo biểu đồ SGK Công nghệ 10, tỉ lệ lao động công nghiệp chế biến, chế tạo duy trì ổn định/không giảm.' },
+      { id: 'b7-vd4', lesson: 'b7', orig: 'VD • Câu 4', type: 'mcq', q: 'Người lao động thuộc ngành điện, điện tử và viễn thông làm việc ở:', opts: ['Trường học.', 'Viện nghiên cứu.', 'Phòng thí nghiệm.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Có thể làm việc tại trường học, viện nghiên cứu và phòng thí nghiệm.' },
+      { id: 'b7-vd5', lesson: 'b7', orig: 'VD • Câu 5', type: 'mcq', q: 'Người lao động thuộc ngành điện, điện tử và viễn thông làm việc ở:', opts: ['Công ty điện lực.', 'Bưu chính viễn thông.', 'Nhà máy sản xuất trong các khu chế xuất.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Làm việc tại công ty điện lực, bưu chính viễn thông và các nhà máy trong khu chế xuất.' },
+      { id: 'b7-vd6', lesson: 'b7', orig: 'VD • Câu 6', type: 'mcq', q: 'Các ngành nghề kĩ thuật công nghệ được chia thành mấy nhóm?', opts: ['1.', '2.', '3.', '4.'], ans: 1, exp: 'Chia thành 2 nhóm chính: Cơ khí và Điện – điện tử – viễn thông.' },
+
+      // --- PHẦN 2. ĐÚNG SAI BÀI 7 (4 câu) ---
+      {
+        id: 'b7-tf1', lesson: 'b7', orig: 'ĐS • Câu 1', type: 'tf',
+        title: 'Đâu KHÔNG PHẢI là yêu cầu cơ bản đối với kĩ sư (chọn Đúng nếu KHÔNG PHẢI yêu cầu của kĩ sư):',
+        items: [
+          { key: 'a', text: 'Có trình độ và kiến thức chuyên môn vững vàng.', ans: false, exp: 'Sai — Đây LÀ yêu cầu của kĩ sư.' },
+          { key: 'b', text: 'Có kĩ năng thực hành nghề vững vàng.', ans: true, exp: 'Đúng — Đây là yêu cầu đặc trưng của công nhân kĩ thuật.' },
+          { key: 'c', text: 'Sử dụng thành thạo các phần mềm trong thiết kế và sản xuất.', ans: false, exp: 'Sai — Đây LÀ yêu cầu của kĩ sư.' },
+          { key: 'd', text: 'Thông thạo ngoại ngữ và có khả năng giao tiếp chuyên ngành kĩ thuật công nghệ.', ans: false, exp: 'Sai — Đây LÀ yêu cầu của kĩ sư.' }
+        ]
+      },
+      {
+        id: 'b7-tf2', lesson: 'b7', orig: 'ĐS • Câu 2', type: 'tf',
+        title: 'Trong chuyến tham quan Đại học SPKT Vĩnh Long về nhóm ngành Cơ khí: Đâu KHÔNG PHẢI ngành nghề thuộc ngành Cơ khí? (Đúng = Không thuộc Cơ khí)',
+        items: [
+          { key: 'a', text: 'Kĩ sư cơ khí chế tạo máy.', ans: false, exp: 'Sai — Thuộc ngành Cơ khí.' },
+          { key: 'b', text: 'Kĩ sư cơ khí động học.', ans: false, exp: 'Sai — Thuộc ngành Cơ khí.' },
+          { key: 'c', text: 'Lập trình viên.', ans: true, exp: 'Đúng — Thuộc Công nghệ thông tin, không thuộc Cơ khí.' },
+          { key: 'd', text: 'Kĩ thuật y khoa.', ans: true, exp: 'Đúng — Thuộc Y tế, không thuộc Cơ khí.' }
+        ]
+      },
+      {
+        id: 'b7-tf3', lesson: 'b7', orig: 'ĐS • Câu 3', type: 'tf',
+        title: 'Trong chuyến tham quan Đại học Cần Thơ về lĩnh vực Điện tử – Viễn thông: Đâu KHÔNG PHẢI ngành nghề thuộc ngành Điện tử – Viễn thông? (Đúng = Không thuộc)',
+        items: [
+          { key: 'a', text: 'Kĩ sư lắp ráp và chế tạo ô tô.', ans: true, exp: 'Đúng — Thuộc Cơ khí / Công nghệ kĩ thuật ô tô.' },
+          { key: 'b', text: 'Kĩ sư lắp mạng.', ans: false, exp: 'Sai — Thuộc Điện tử – Viễn thông.' },
+          { key: 'c', text: 'Kĩ sư vận hành thiết bị máy cơ khí.', ans: true, exp: 'Đúng — Thuộc nhóm ngành Cơ khí.' },
+          { key: 'd', text: 'Kĩ sư lắp điện dân dụng và công nghiệp.', ans: false, exp: 'Sai — Thuộc Điện – Điện tử.' }
+        ]
+      },
+      {
+        id: 'b7-tf4', lesson: 'b7', orig: 'ĐS • Câu 4', type: 'tf',
+        title: 'Quan sát hình vẽ (2 kĩ thuật viên đang mở nắp ca-pô kiểm tra và cầm máy tính bảng sửa chữa ô tô) và cho biết họ làm nghề gì, thuộc lĩnh vực nào?',
+        items: [
+          { key: 'a', text: 'Thợ hàn – thuộc ngành kĩ thuật cơ khí.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Sửa chữa – thuộc ngành công nghệ kĩ thuật ô tô.', ans: true, exp: 'Đúng.' },
+          { key: 'c', text: 'Lập trình viên – thuộc ngành công nghệ thông tin.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Kiểm tra – thuộc ngành công nghệ kĩ thuật ô tô.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+
+      // =======================================================================
+      // BÀI 8: BẢN VẼ KĨ THUẬT & TIÊU CHUẨN — 35 TN (14 NB + 15 TH + 6 VD) + 4 ĐS
+      // =======================================================================
+      // --- 1. NHẬN BIẾT (14 câu: Câu 1–10, Câu 12–15 theo đúng đề cương) ---
+      { id: 'b8-nb1', lesson: 'b8', orig: 'NB • Câu 1', type: 'mcq', q: 'Khái niệm bản vẽ kĩ thuật:', opts: ['Là tài liệu kĩ thuật được trình bày dưới dạng hình vẽ, diễn tả hình dạng, kết cấu, các thông tin về kích thước, vật liệu, yêu cầu kĩ thuật,... của sản phẩm.', 'Là ngành nghề thuộc lĩnh vực nông nghiệp, lâm nghiệp.', 'Là tài liệu cần thiết khi bảo dưỡng, sửa chữa sản phẩm.', 'Cả 3 ý trên.'], ans: 0, exp: 'Đáp án A là khái niệm đầy đủ chuẩn SGK (C chỉ là một phần vai trò).' },
+      { id: 'b8-nb2', lesson: 'b8', orig: 'NB • Câu 2', type: 'mcq', q: 'Bản vẽ kĩ thuật được dùng ở nhiều lĩnh vực:', opts: ['Cơ khí.', 'Xây dựng.', 'Kiến trúc.', 'Cả 3 ý trên.'], ans: 3, exp: 'Dùng rộng rãi trong cơ khí, xây dựng, kiến trúc, điện tử...' },
+      { id: 'b8-nb3', lesson: 'b8', orig: 'NB • Câu 3', type: 'mcq', q: 'Vai trò của bản vẽ kĩ thuật được thể hiện trong:', opts: ['Sản xuất.', 'Đời sống.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Bản vẽ kĩ thuật có vai trò quan trọng trong cả sản xuất và đời sống.' },
+      { id: 'b8-nb4', lesson: 'b8', orig: 'NB • Câu 4', type: 'mcq', q: 'Trong sản xuất, bản vẽ kĩ thuật là phương tiện thông tin có vai trò:', opts: ['Thể hiện ý tưởng của nhà thiết kế.', 'Là tài liệu kĩ thuật để tiến hành chế tạo, thi công.', 'Là cơ sở để kiểm tra, đánh giá sản phẩm.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 ý đều là vai trò cốt lõi của bản vẽ kĩ thuật trong sản xuất.' },
+      { id: 'b8-nb5', lesson: 'b8', orig: 'NB • Câu 5', type: 'mcq', q: 'Bản vẽ kĩ thuật phải được vẽ theo các quy tắc thống nhất quy định trong:', opts: ['Các tiêu chuẩn về bản vẽ của quốc gia hoặc quốc tế.', 'Hợp đồng giữa người mua và bán.', 'Cả A và B.', 'Đáp án khác.'], ans: 0, exp: 'Phải tuân thủ tiêu chuẩn quốc gia (TCVN) hoặc quốc tế (ISO).' },
+      { id: 'b8-nb6', lesson: 'b8', orig: 'NB • Câu 6', type: 'mcq', q: 'Kí hiệu của tiêu chuẩn quốc tế:', opts: ['TCVN.', 'ISO.', 'TCQT.', 'Không có kí hiệu cụ thể.'], ans: 1, exp: 'ISO là kí hiệu của tiêu chuẩn quốc tế.' },
+      { id: 'b8-nb7', lesson: 'b8', orig: 'NB • Câu 7', type: 'mcq', q: 'Có bao nhiêu tiêu chuẩn về bản vẽ kĩ thuật?', opts: ['3.', '4.', '5.', '6.'], ans: 2, exp: '5 tiêu chuẩn: Khổ giấy, Tỉ lệ, Nét vẽ, Chữ viết, Ghi kích thước.' },
+      { id: 'b8-nb8', lesson: 'b8', orig: 'NB • Câu 8', type: 'mcq', q: 'Tiêu chuẩn đầu tiên của bản vẽ kĩ thuật:', opts: ['Khổ giấy.', 'Tỉ lệ.', 'Nét vẽ.', 'Chữ viết.'], ans: 0, exp: 'Tiêu chuẩn đầu tiên được trình bày là Khổ giấy.' },
+      { id: 'b8-nb9', lesson: 'b8', orig: 'NB • Câu 9', type: 'mcq', q: 'Tiêu chuẩn cuối cùng của bản vẽ kĩ thuật:', opts: ['Khổ giấy.', 'Tỉ lệ.', 'Nét vẽ.', 'Ghi kích thước.'], ans: 3, exp: 'Tiêu chuẩn thứ 5 (cuối cùng) là Ghi kích thước.' },
+      { id: 'b8-nb10', lesson: 'b8', orig: 'NB • Câu 10', type: 'mcq', q: 'Mỗi bản vẽ đều có:', opts: ['Khung vẽ.', 'Khung tên.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Mỗi bản vẽ đều có khung vẽ và khung tên đặt ở góc dưới bên phải.' },
+      { id: 'b8-nb12', lesson: 'b8', orig: 'NB • Câu 12', type: 'mcq', q: 'Khái niệm tỉ lệ của bản vẽ kĩ thuật:', opts: ['Là tỉ số giữa kích thước dài đo trên bản vẽ vật thể và kích thước thực tế trên vật thể đó.', 'Là tỉ số kích thước dài đo trên bản vẽ vật thể.', 'Là tỉ số kích thước thực tế trên vật thể đó.', 'Không quy định cụ thể.'], ans: 0, exp: 'Tỉ lệ = (kích thước trên bản vẽ) / (kích thước thực tế).' },
+      { id: 'b8-nb13', lesson: 'b8', orig: 'NB • Câu 13', type: 'mcq', q: 'Các tỉ lệ của bản vẽ kĩ thuật bao gồm:', opts: ['Nguyên hình.', 'Thu nhỏ.', 'Phóng to.', 'Cả 3 ý trên.'], ans: 3, exp: 'Gồm 3 loại: Nguyên hình (1:1), Thu nhỏ (1:n), Phóng to (n:1).' },
+      { id: 'b8-nb14', lesson: 'b8', orig: 'NB • Câu 14', type: 'mcq', q: 'Có bao nhiêu loại nét vẽ thường dùng trong bản vẽ kĩ thuật:', opts: ['3.', '4.', '5.', '6.'], ans: 2, exp: '5 loại nét vẽ thường dùng: Liền đậm, Liền mảnh, Đứt mảnh, Gạch dài chấm mảnh, Lượn sóng.' },
+      { id: 'b8-nb15', lesson: 'b8', orig: 'NB • Câu 15', type: 'mcq', q: 'Chữ viết trên bản vẽ kĩ thuật thể hiện qua:', opts: ['Khổ chữ.', 'Kiểu chữ.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Chữ viết được quy định theo khổ chữ và kiểu chữ.' },
+
+      // --- 2. THÔNG HIỂU (15 câu) ---
+      { id: 'b8-th1', lesson: 'b8', orig: 'TH • Câu 1', type: 'mcq', q: 'Đơn vị đo kích thước dài và sai lệch giới hạn:', opts: ['Milimet.', 'Deximet.', 'Mét.', 'Centimet.'], ans: 0, exp: 'Đơn vị chuẩn trên bản vẽ kĩ thuật là milimet (mm).' },
+      { id: 'b8-th2', lesson: 'b8', orig: 'TH • Câu 2', type: 'mcq', q: 'Đơn vị đo góc:', opts: ['Độ.', 'Phút.', 'Giây.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Đơn vị đo góc gồm độ, phút, giây.' },
+      { id: 'b8-th3', lesson: 'b8', orig: 'TH • Câu 3', type: 'mcq', q: 'Có mấy loại khổ giấy chính?', opts: ['3.', '4.', '5.', '6.'], ans: 2, exp: '5 khổ giấy chính: A0, A1, A2, A3, A4.' },
+      { id: 'b8-th4', lesson: 'b8', orig: 'TH • Câu 4', type: 'mcq', q: 'Khổ giấy chính (gốc) là khổ giấy nào?', opts: ['A0.', 'A1.', 'A2.', 'A3.'], ans: 0, exp: 'Khổ A0 (841 × 1189 mm) là khổ giấy gốc.' },
+      { id: 'b8-th5', lesson: 'b8', orig: 'TH • Câu 5', type: 'mcq', q: 'Kích thước trên bản vẽ là:', opts: ['Kích thước thực.', 'Không phụ thuộc tỉ lệ.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Con số kích thước luôn ghi kích thước thực và không phụ thuộc vào tỉ lệ bản vẽ.' },
+      { id: 'b8-th6', lesson: 'b8', orig: 'TH • Câu 6', type: 'mcq', q: 'Nét liền đậm thể hiện:', opts: ['Đường bao thấy, cạnh thấy.', 'Đường kích thước.', 'Đường gióng.', 'Đường gạch trên mặt cắt.'], ans: 0, exp: 'Nét liền đậm vẽ đường bao thấy, cạnh thấy.' },
+      { id: 'b8-th7', lesson: 'b8', orig: 'TH • Câu 7', type: 'mcq', q: 'Nét đứt mảnh thể hiện:', opts: ['Đường giới hạn hình chiếu và hình cắt.', 'Đường bao khuất, cạnh khuất.', 'Đường tâm, đường trục.', 'Cả 3 đáp án trên.'], ans: 1, exp: 'Nét đứt mảnh vẽ đường bao khuất, cạnh khuất.' },
+      { id: 'b8-th8', lesson: 'b8', orig: 'TH • Câu 8', type: 'mcq', q: 'Nét lượn sóng thể hiện:', opts: ['Đường bao khuất, cạnh khuất.', 'Đường tâm, đường trục.', 'Đường giới hạn hình.', 'Đường gióng.'], ans: 2, exp: 'Nét lượn sóng vẽ đường giới hạn hình chiếu/hình cắt cục bộ.' },
+      { id: 'b8-th9', lesson: 'b8', orig: 'TH • Câu 9', type: 'mcq', q: 'Khổ chữ được xác định bằng:', opts: ['Chiều cao (h) của chữ hoa tính bằng mm.', 'Chiều rộng (d) của nét vẽ.', 'Cả A và B.', 'Đáp án khác.'], ans: 0, exp: 'Khổ chữ xác định bằng chiều cao h của chữ hoa (tính bằng mm).' },
+      { id: 'b8-th10', lesson: 'b8', orig: 'TH • Câu 10', type: 'mcq', q: 'Quy định về đường gióng:', opts: ['Vẽ bằng nét liền mảnh.', 'Vượt quá đường kích thước từ 2 mm đến 4 mm.', 'Đường gióng thường vuông góc với đường kích thước.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả 3 đều là quy định chuẩn cho đường gióng.' },
+      { id: 'b8-th11', lesson: 'b8', orig: 'TH • Câu 11', type: 'mcq', q: 'Có mấy loại kiểu chữ?', opts: ['2.', '3.', '4.', '5.'], ans: 0, exp: 'Có 2 kiểu chữ là kiểu A và kiểu B.' },
+      { id: 'b8-th12', lesson: 'b8', orig: 'TH • Câu 12', type: 'mcq', q: 'Chiều rộng của nét chữ kí hiệu là:', opts: ['h.', 'd.', 'R.', 'r.'], ans: 1, exp: 'Chiều cao chữ là h; chiều rộng nét chữ kí hiệu là d.' },
+      { id: 'b8-th13', lesson: 'b8', orig: 'TH • Câu 13', type: 'mcq', q: 'Quy định của kiểu chữ A:', opts: ['d = (1/14)h.', 'd = (1/10)h.', 'd = h.', 'd = (1/12)h.'], ans: 0, exp: 'Kiểu chữ A có chiều rộng nét chữ d = (1/14)h.' },
+      { id: 'b8-th14', lesson: 'b8', orig: 'TH • Câu 14', type: 'mcq', q: 'Kiểu chữ B có chiều rộng nét chữ:', opts: ['d = (1/14)h.', 'd = (1/10)h.', 'd = h.', 'd = (1/12)h.'], ans: 1, exp: 'Kiểu chữ B có chiều rộng nét chữ d = (1/10)h.' },
+      { id: 'b8-th15', lesson: 'b8', orig: 'TH • Câu 15', type: 'mcq', q: 'Quy định về đường kích thước:', opts: ['Vẽ bằng nét liền mảnh.', 'Thường song song với kích thước được ghi.', 'Ở đầu mút đường kích thước thường có vẽ mũi tên.', 'Cả 3 đáp án trên.'], ans: 3, exp: 'Cả 3 ý đều là quy định về đường kích thước.' },
+
+      // --- 3. VẬN DỤNG (6 câu) ---
+      { id: 'b8-vd1', lesson: 'b8', orig: 'VD • Câu 1', type: 'mcq', q: 'Quan sát hình vẽ mặt bằng nhà ở và cho biết vai trò của bản vẽ mặt bằng nhà ở:', opts: ['Cho biết kích thước và cách bố trí các phòng, vật dụng, tiện ích trong phòng, lối đi lại.', 'Vị trí, kích thước và độ dày của tường, giúp kỹ sư xây dựng và bố trí nội thất.', 'Cả A và B đều đúng.', 'Cả A và B đều sai.'], ans: 2, exp: 'Bản vẽ mặt bằng nhà ở thể hiện cả kích thước, bố trí phòng/nội thất lẫn vị trí, độ dày tường.' },
+      { id: 'b8-vd2', lesson: 'b8', orig: 'VD • Câu 2', type: 'mcq', q: 'Kí hiệu TCVN 7285:2003 nghĩa là gì?', opts: ['Là Tiêu chuẩn Việt Nam.', 'Số đăng kí của tiêu chuẩn là 7285.', 'Tiêu chuẩn được ban hành từ năm 2003.', 'Cả 3 đáp án trên'], ans: 3, exp: 'TCVN = Tiêu chuẩn Việt Nam, 7285 = số đăng kí, 2003 = năm ban hành.' },
+      { id: 'b8-vd3', lesson: 'b8', orig: 'VD • Câu 3', type: 'mcq', q: 'Em hãy quan sát Hình 8.5 và cho biết cách vẽ khung vẽ:', opts: ['Khung bản vẽ được vẽ bằng nét liền đậm cách cạnh khổ giấy phải (lề đóng tập) 20 mm và cách ba mép còn lại mỗi mép 10 mm.', 'Khung bản vẽ được vẽ bằng nét liền đậm cách cạnh khổ giấy phải 20 mm.', 'Khung bản vẽ được vẽ cách ba mép còn lại mỗi mép 10 mm.', 'Đáp án khác.'], ans: 0, exp: 'Đáp án A đầy đủ nhất (cách 1 mép 20 mm và 3 mép còn lại 10 mm, vẽ bằng nét liền đậm).' },
+      { id: 'b8-vd4', lesson: 'b8', orig: 'VD • Câu 4', type: 'mcq', svg: 'lines', q: 'Quan sát hình 8.7 (Bạc đỡ) và cho biết tên gọi của nét vẽ A:', opts: ['Nét liền mảnh.', 'Nét lượn sóng.', 'Nét gạch dài chấm mảnh.', 'Nét đứt mảnh.'], ans: 0, exp: 'A chỉ vào đường kích thước (70) → vẽ bằng nét liền mảnh.' },
+      { id: 'b8-vd5', lesson: 'b8', orig: 'VD • Câu 5', type: 'mcq', svg: 'lines', q: 'Quan sát hình 8.7 (Bạc đỡ) và cho biết tên gọi của nét vẽ D:', opts: ['Nét liền mảnh.', 'Nét lượn sóng.', 'Nét gạch dài chấm mảnh.', 'Nét đứt mảnh.'], ans: 1, exp: 'D chỉ vào đường giới hạn hình cắt cục bộ → nét lượn sóng.' },
+      { id: 'b8-vd6', lesson: 'b8', orig: 'VD • Câu 6', type: 'mcq', svg: 'lines', q: 'Quan sát hình 8.7 (Bạc đỡ) và cho biết tên gọi của nét vẽ I:', opts: ['Nét liền mảnh.', 'Nét lượn sóng.', 'Nét gạch dài chấm mảnh.', 'Nét đứt mảnh.'], ans: 2, exp: 'I chỉ vào đường tâm đường tròn → nét gạch dài chấm mảnh.' },
+
+      // --- PHẦN 2. ĐÚNG SAI BÀI 8 (4 câu) ---
+      {
+        id: 'b8-tf1', lesson: 'b8', orig: 'ĐS • Câu 1', type: 'tf',
+        title: 'Quan sát hình vẽ a) (kĩ sư dùng thước ê-ke và bút vẽ trên giấy) thể hiện hoạt động gì?',
+        items: [
+          { key: 'a', text: 'Vẽ sơ đồ và phác họa bản vẽ kĩ thuật.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Trao đổi ý kiến.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Đọc, đối chiếu bản vẽ liên quan đến sản phẩm khi thiết kế.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Thiết kế sản phẩm dựa vào bản vẽ.', ans: false, exp: 'Sai.' }
+        ]
+      },
+      {
+        id: 'b8-tf2', lesson: 'b8', orig: 'ĐS • Câu 2', type: 'tf',
+        title: 'Quan sát hình vẽ b) (nhóm kĩ sư cùng nhìn bản vẽ thảo luận) thể hiện hoạt động gì?',
+        items: [
+          { key: 'a', text: 'Vẽ sơ đồ và phác họa bản vẽ kĩ thuật.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Đọc, đối chiếu bản vẽ liên quan đến sản phẩm khi thiết kế.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Trao đổi ý kiến.', ans: true, exp: 'Đúng.' },
+          { key: 'd', text: 'Thiết kế sản phẩm dựa vào bản vẽ.', ans: false, exp: 'Sai.' }
+        ]
+      },
+      {
+        id: 'b8-tf3', lesson: 'b8', orig: 'ĐS • Câu 3', type: 'tf',
+        title: 'Quan sát hình vẽ c) (công nhân đứng cạnh máy gia công cầm bản vẽ đối chiếu chi tiết) thể hiện hoạt động gì?',
+        items: [
+          { key: 'a', text: 'Vẽ sơ đồ và phác họa bản vẽ kĩ thuật.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Trao đổi ý kiến.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Thiết kế sản phẩm dựa vào bản vẽ.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Đọc, đối chiếu bản vẽ liên quan đến sản phẩm khi thiết kế/chế tạo.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        id: 'b8-tf4', lesson: 'b8', orig: 'ĐS • Câu 4', type: 'tf',
+        title: 'Quan sát hình vẽ d) (thiết kế/chế tạo sản phẩm dựa trên bản vẽ) thể hiện hoạt động gì?',
+        items: [
+          { key: 'a', text: 'Vẽ sơ đồ và phác họa bản vẽ kĩ thuật.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Trao đổi ý kiến.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Đọc, đối chiếu bản vẽ liên quan đến sản phẩm khi thiết kế.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Thiết kế sản phẩm dựa vào bản vẽ.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+
+      // =======================================================================
+      // BÀI 9: HÌNH CHIẾU VUÔNG GÓC — 43 TN (15 NB + 24 TH + 4 VD) + 5 ĐS
+      // =======================================================================
+      // --- 1. NHẬN BIẾT (15 câu) ---
+      { id: 'b9-nb1', lesson: 'b9', orig: 'NB • Câu 1', type: 'mcq', q: 'Khái niệm phương pháp hình chiếu vuông góc:', opts: ['Là tài liệu kĩ thuật được trình bày dưới dạng hình vẽ, diễn tả hình dạng, kết cấu...', 'Là phương pháp biểu diễn các hình chiếu vuông góc trên cùng một mặt phẳng (bản vẽ).', 'Là tài liệu cần thiết khi bảo dưỡng, sửa chữa sản phẩm.', 'Cả 3 ý trên.'], ans: 1, exp: 'HCVG biểu diễn các hình chiếu vuông góc trên cùng một mặt phẳng bản vẽ.' },
+      { id: 'b9-nb2', lesson: 'b9', orig: 'NB • Câu 2', type: 'mcq', q: 'Hình chiếu vuông góc thể hiện:', opts: ['Đầy đủ hình dạng của vật thể.', 'Trên bản vẽ kĩ thuật thường phải sử dụng nhiều hình chiếu.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Để thể hiện đầy đủ hình dạng vật thể, cần kết hợp nhiều hình chiếu vuông góc.' },
+      { id: 'b9-nb3', lesson: 'b9', orig: 'NB • Câu 3', type: 'mcq', q: 'Có bao nhiêu phương pháp chiếu?', opts: ['2.', '3.', '4.', '5.'], ans: 0, exp: 'Có 2 phương pháp: chiếu góc thứ nhất và chiếu góc thứ ba.' },
+      { id: 'b9-nb4', lesson: 'b9', orig: 'NB • Câu 4', type: 'mcq', q: 'Phương pháp chiếu bao gồm:', opts: ['Phương pháp góc chiếu thứ nhất.', 'Phương pháp góc chiếu thứ ba.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Gồm phương pháp góc chiếu thứ nhất và góc chiếu thứ ba.' },
+      { id: 'b9-nb5', lesson: 'b9', orig: 'NB • Câu 5', type: 'mcq', q: 'Việt Nam thường sử dụng phương pháp góc chiếu nào?', opts: ['Phương pháp góc chiếu thứ nhất.', 'Phương pháp góc chiếu thứ ba.', 'Cả A và B.', 'Đáp án khác.'], ans: 0, exp: 'Việt Nam và các nước châu Âu dùng phương pháp góc chiếu thứ nhất.' },
+      { id: 'b9-nb6', lesson: 'b9', orig: 'NB • Câu 6', type: 'mcq', q: 'Quy định trên bản vẽ hình chiếu vuông góc:', opts: ['Số lượng các hình chiếu phải đủ để thể hiện hình dạng của vật thể.', 'Đường bao khuất, cạnh khuất vẽ bằng nét đứt mảnh.', 'Vẽ đường trục cho các vật thể đối xứng, vẽ đường tâm cho đường tròn bằng nét gạch dài-chấm-mảnh.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 đều là quy định chuẩn khi vẽ hình chiếu vuông góc.' },
+      { id: 'b9-nb7', lesson: 'b9', orig: 'NB • Câu 7', type: 'mcq', q: 'Vẽ hình chiếu vuông góc gồm mấy bước?', opts: ['3.', '4.', '5.', '6.'], ans: 1, exp: 'Gồm 4 bước.' },
+      { id: 'b9-nb8', lesson: 'b9', orig: 'NB • Câu 8', type: 'mcq', q: 'Bước 1 của vẽ hình chiếu là:', opts: ['Phân tích vật thể thành các hình đơn giản và chọn các hướng chiếu.', 'Vẽ ba hình chiếu của hình hộp chữ nhật bao ngoài vật thể bằng nét liền mảnh.', 'Vẽ các bộ phận của vật thể bằng nét liền mảnh.', 'Hoàn thiện các nét vẽ theo đúng tiêu chuẩn. Ghi kích thước của bản vẽ.'], ans: 0, exp: 'Bước 1: Phân tích vật thể và chọn các hướng chiếu.' },
+      { id: 'b9-nb9', lesson: 'b9', orig: 'NB • Câu 9', type: 'mcq', q: 'Bước 2 của vẽ hình chiếu là:', opts: ['Vẽ các bộ phận của vật thể bằng nét liền mảnh.', 'Phân tích vật thể thành các hình đơn giản và chọn các hướng chiếu.', 'Hoàn thiện các nét vẽ theo đúng tiêu chuẩn. Ghi kích thước của bản vẽ.', 'Vẽ ba hình chiếu của hình hộp chữ nhật bao ngoài vật thể bằng nét liền mảnh.'], ans: 3, exp: 'Bước 2: Vẽ 3 hình chiếu hình hộp chữ nhật bao ngoài bằng nét liền mảnh.' },
+      { id: 'b9-nb10', lesson: 'b9', orig: 'NB • Câu 10', type: 'mcq', q: 'Bước 3 của vẽ hình chiếu là:', opts: ['Vẽ ba hình chiếu của hình hộp chữ nhật bao ngoài vật thể bằng nét liền mảnh.', 'Phân tích vật thể thành các hình đơn giản và chọn các hướng chiếu.', 'Vẽ các bộ phận của vật thể bằng nét liền mảnh.', 'Hoàn thiện các nét vẽ theo đúng tiêu chuẩn. Ghi kích thước của bản vẽ.'], ans: 2, exp: 'Bước 3: Vẽ các bộ phận của vật thể bằng nét liền mảnh.' },
+      { id: 'b9-nb11', lesson: 'b9', orig: 'NB • Câu 11', type: 'mcq', q: 'Bước 4 của vẽ hình chiếu là:', opts: ['Vẽ ba hình chiếu của hình hộp chữ nhật bao ngoài vật thể bằng nét liền mảnh.', 'Phân tích vật thể thành các hình đơn giản và chọn các hướng chiếu.', 'Vẽ các bộ phận của vật thể bằng nét liền mảnh.', 'Hoàn thiện các nét vẽ theo đúng tiêu chuẩn. Ghi kích thước của bản vẽ.'], ans: 3, exp: 'Bước 4: Hoàn thiện các nét vẽ theo đúng tiêu chuẩn và ghi kích thước.' },
+      { id: 'b9-nb12', lesson: 'b9', orig: 'NB • Câu 12', type: 'mcq', q: 'Các kích thước của vật thể được ghi trên hình biểu diễn cần đảm bảo:', opts: ['Dễ nhìn nhất.', 'Không gây nhầm lẫn.', 'Tránh ghi tập trung trên một hoặc hai hình biểu diễn.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 nguyên tắc giúp bản vẽ sáng rõ, không trùng lặp kích thước.' },
+      { id: 'b9-nb13', lesson: 'b9', orig: 'NB • Câu 13', type: 'mcq', q: 'Trong phương pháp góc chiếu thứ nhất, ta phải xoay mặt phẳng hình chiếu bằng xuống dưới một góc bao nhiêu độ?', opts: ['90°.', '40°.', '30°.', '60°.'], ans: 0, exp: 'Xoay mặt phẳng hình chiếu bằng P2 xuống dưới một góc 90° quanh trục Ox.' },
+      { id: 'b9-nb14', lesson: 'b9', orig: 'NB • Câu 14', type: 'mcq', q: 'Một số nước châu Mỹ và Nhật Bản sử dụng phương pháp chiếu:', opts: ['Phương pháp góc chiếu thứ nhất.', 'Phương pháp góc chiếu thứ ba.', 'Cả A và B.', 'Không quy định cụ thể.'], ans: 1, exp: 'Châu Mỹ và Nhật Bản sử dụng phương pháp góc chiếu thứ ba.' },
+      { id: 'b9-nb15', lesson: 'b9', orig: 'NB • Câu 15', type: 'mcq', q: 'Phương pháp góc chiếu nào được sử dụng phổ biến hơn?', opts: ['Phương pháp góc chiếu thứ nhất.', 'Phương pháp góc chiếu thứ ba.', 'Linh động giữa 2 phương pháp.', 'Không có phương pháp nào.'], ans: 0, exp: 'Phương pháp góc chiếu thứ nhất được sử dụng phổ biến hơn trên thế giới.' },
+
+      // --- 2. THÔNG HIỂU (24 câu: Câu 1–24 theo đúng đề cương) ---
+      { id: 'b9-th1', lesson: 'b9', orig: 'TH • Câu 1', type: 'mcq', svg: 'ortho', q: 'Quan sát hình chiếu phương pháp góc chiếu thứ nhất: Hình chiếu A được gọi là gì?', opts: ['Hình chiếu đứng.', 'Hình chiếu bằng.', 'Hình chiếu cạnh.', 'Đáp án khác.'], ans: 0, exp: 'A (góc trên bên trái) là Hình chiếu đứng.' },
+      { id: 'b9-th2', lesson: 'b9', orig: 'TH • Câu 2', type: 'mcq', svg: 'ortho', q: 'Quan sát hình chiếu phương pháp góc chiếu thứ nhất: Hình chiếu B được gọi là gì?', opts: ['Hình chiếu cạnh.', 'Hình chiếu đứng.', 'Hình chiếu bằng.', 'Đáp án khác.'], ans: 2, exp: 'B (nằm dưới A) là Hình chiếu bằng.' },
+      { id: 'b9-th3', lesson: 'b9', orig: 'TH • Câu 3', type: 'mcq', svg: 'ortho', q: 'Quan sát hình chiếu phương pháp góc chiếu thứ nhất: Hình chiếu C được gọi là gì?', opts: ['Hình chiếu đứng.', 'Hình chiếu cạnh.', 'Hình chiếu bằng.', 'Đáp án khác.'], ans: 1, exp: 'C (nằm bên phải A) là Hình chiếu cạnh.' },
+      { id: 'b9-th4', lesson: 'b9', orig: 'TH • Câu 4', type: 'mcq', q: 'Hình chiếu từ trước gọi là hình chiếu gì?', opts: ['Hình chiếu đứng.', 'Hình chiếu bằng.', 'Hình chiếu cạnh.', 'Cả 3 đáp án trên.'], ans: 0, exp: 'Chiếu từ trước tới cho Hình chiếu đứng.' },
+      { id: 'b9-th5', lesson: 'b9', orig: 'TH • Câu 5', type: 'mcq', q: 'Hình chiếu từ trên được gọi là:', opts: ['Hình chiếu đứng.', 'Hình chiếu cạnh.', 'Hình chiếu bằng.', 'Đáp án khác.'], ans: 2, exp: 'Chiếu từ trên xuống cho Hình chiếu bằng.' },
+      { id: 'b9-th6', lesson: 'b9', orig: 'TH • Câu 6', type: 'mcq', q: 'Hình chiếu từ trái được gọi là:', opts: ['Hình chiếu cạnh.', 'Hình chiếu đứng.', 'Hình chiếu bằng.', 'Đáp án khác.'], ans: 0, exp: 'Chiếu từ trái sang cho Hình chiếu cạnh.' },
+      { id: 'b9-th7', lesson: 'b9', orig: 'TH • Câu 7', type: 'mcq', q: 'Hình vẽ vật thể đặt trong góc tạo bởi 3 mặt phẳng P1, P2, P3 (Hình 9.2 SGK) cho biết điều gì?', opts: ['Chiếu vật thể lên các mặt phẳng hình chiếu.', 'Các mặt phẳng hình chiếu.', 'Các hình chiếu vuông góc.', 'Đáp án khác.'], ans: 1, exp: 'Hình 9.2 trong SGK minh họa "Các mặt phẳng hình chiếu" (P1, P2, P3).' },
+      { id: 'b9-th8', lesson: 'b9', orig: 'TH • Câu 8', type: 'mcq', svg: 'ortho', q: 'Hình vẽ 3 hình chiếu A, B, C đã trải phẳng trên cùng một mặt phẳng (Hình 9.5 SGK) cho biết:', opts: ['Chiếu vật thể lên các mặt phẳng hình chiếu.', 'Các mặt phẳng hình chiếu.', 'Các hình chiếu vuông góc.', 'Đáp án khác.'], ans: 2, exp: 'Hình 9.5 SGK minh họa "Các hình chiếu vuông góc" sau khi đã quay trải phẳng.' },
+      { id: 'b9-th9', lesson: 'b9', orig: 'TH • Câu 9', type: 'mcq', svg: 'ortho', q: 'Quan sát hình vẽ (vật thể đặt giữa người quan sát và 3 mặt phẳng chiếu, ký hiệu góc 1): Đây là phương pháp chiếu nào?', opts: ['Phương pháp góc chiếu thứ nhất.', 'Phương pháp góc chiếu thứ ba.', 'Cả A và B.', 'Đáp án khác.'], ans: 0, exp: 'Vật thể đặt ở góc phần tư thứ nhất (giữa mắt và mặt phẳng chiếu) → Phương pháp góc chiếu thứ nhất.' },
+      { id: 'b9-th10', lesson: 'b9', orig: 'TH • Câu 10', type: 'mcq', svg: 'ortho3', q: 'Xác định phương pháp chiếu qua hình (mặt phẳng P1, P2, P3 nằm ở giữa người quan sát và vật thể):', opts: ['Phương pháp góc chiếu thứ nhất.', 'Phương pháp góc chiếu thứ ba.', 'Cả A và B.', 'Không xác định được.'], ans: 1, exp: 'Vật thể nằm sau P1, dưới P2, phải P3 → Phương pháp góc chiếu thứ ba.' },
+      { id: 'b9-th11', lesson: 'b9', orig: 'TH • Câu 11', type: 'mcq', q: 'Điền từ thích hợp vào chỗ chấm: "Phương pháp hình chiếu vuông góc là phương pháp ...(1)... các hình chiếu vuông góc trên cùng một ...(2)... Các HCVG là hình biểu diễn ...(3)..."', opts: ['biểu diễn / mặt phẳng / hai chiều.', 'mặt phẳng / hai chiều / biểu diễn.', 'biểu diễn / hai chiều / mặt phẳng.', 'mặt phẳng / biểu diễn / hai chiều.'], ans: 0, exp: 'Khớp nguyên văn định nghĩa trong SGK.' },
+      { id: 'b9-th12', lesson: 'b9', orig: 'TH • Câu 12', type: 'mcq', q: 'Hình vẽ giá đỡ tách thành 3 khối đơn giản (1: chữ L, 2: rãnh hộp, 3: lỗ trụ) cùng các mũi tên Từ trên, Từ trái, Từ trước biểu thị bước nào?', opts: ['Giá đỡ.', 'Phân tích vật thể thành các hình đơn giản và chọn các hướng chiếu.', 'Bố trí các hình chiếu.', 'Tô nét, ghi kích thước.'], ans: 1, exp: 'Đây là Bước 1: Phân tích vật thể thành các hình đơn giản và chọn hướng chiếu.' },
+      { id: 'b9-th13', lesson: 'b9', orig: 'TH • Câu 13', type: 'mcq', q: 'Hình vẽ 3 hình chiếu vuông góc của giá đỡ đã hoàn chỉnh nét đậm, nét khuất và ghi đủ kích thước (18, 24, 78, 48, 66, Ø24, 36) biểu thị bước nào?', opts: ['Tô nét, ghi kích thước.', 'Vẽ khối chữ L.', 'Vẽ rãnh hình hộp.', 'Phân tích vật thể.'], ans: 0, exp: 'Bản vẽ đã tô đậm nét thấy, nét đứt, nét tâm và ghi đầy đủ kích thước → Bước cuối: Tô nét, ghi kích thước.' },
+      { id: 'b9-th14', lesson: 'b9', orig: 'TH • Câu 14', type: 'mcq', q: 'Hình chiếu của hình hộp chữ nhật bao ngoài vật thể được vẽ bằng:', opts: ['Nét đứt mảnh.', 'Nét liền mảnh.', 'Nét lượn sóng.', 'Nét gạch dài chấm mảnh.'], ans: 1, exp: 'Khung hình hộp bao ngoài luôn vẽ bằng nét liền mảnh.' },
+      { id: 'b9-th15', lesson: 'b9', orig: 'TH • Câu 15', type: 'mcq', q: 'Phân tích giá đỡ (trong ví dụ SGK Bài 9) thành bao nhiêu hình đơn giản?', opts: ['2.', '3.', '4.', '5.'], ans: 1, exp: 'Gồm 3 hình đơn giản: khối chữ L (1), rãnh hình hộp (2) và lỗ hình trụ (3).' },
+      { id: 'b9-th16', lesson: 'b9', orig: 'TH • Câu 16', type: 'mcq', q: 'Theo phương pháp chiếu góc thứ nhất, hình chiếu cạnh được đặt ở đâu so với hình chiếu đứng?', opts: ['Dưới hình chiếu đứng.', 'Trên hình chiếu đứng.', 'Bên trái hình chiếu đứng.', 'Bên phải hình chiếu đứng.'], ans: 3, exp: 'Hình chiếu cạnh nằm BÊN PHẢI hình chiếu đứng.' },
+      { id: 'b9-th17', lesson: 'b9', orig: 'TH • Câu 17', type: 'mcq', q: 'Theo phương pháp chiếu góc thứ nhất, hình chiếu bằng được đặt ở đâu so với hình chiếu đứng?', opts: ['Dưới hình chiếu đứng.', 'Trên hình chiếu đứng.', 'Bên trái hình chiếu đứng.', 'Bên phải hình chiếu đứng.'], ans: 0, exp: 'Hình chiếu bằng nằm DƯỚI hình chiếu đứng.' },
+      { id: 'b9-th18', lesson: 'b9', orig: 'TH • Câu 18', type: 'mcq', q: 'Ở hình chiếu vuông góc, hình chiếu nào sau đây được gọi là hình chiếu chính của vật thể?', opts: ['Hình chiếu đứng.', 'Hình chiếu bằng.', 'Hình chiếu cạnh.', 'Hình chiếu trục đo.'], ans: 0, exp: 'Hình chiếu đứng là hình chiếu chính.' },
+      { id: 'b9-th19', lesson: 'b9', orig: 'TH • Câu 19', type: 'mcq', q: 'Đối với hình chiếu vuông góc, hình chiếu đứng nhận được từ hướng chiếu nào sau đây?', opts: ['Hướng chiếu từ trước.', 'Hướng chiếu từ sau.', 'Hướng chiếu từ trên.', 'Hướng chiếu từ trái.'], ans: 0, exp: 'Từ trước → Hình chiếu đứng.' },
+      { id: 'b9-th20', lesson: 'b9', orig: 'TH • Câu 20', type: 'mcq', q: 'Đối với hình chiếu vuông góc, hình chiếu bằng nhận được từ hướng chiếu nào sau đây?', opts: ['Hướng chiếu từ trước.', 'Hướng chiếu từ sau.', 'Hướng chiếu từ trên.', 'Hướng chiếu từ trái.'], ans: 2, exp: 'Từ trên → Hình chiếu bằng.' },
+      { id: 'b9-th21', lesson: 'b9', orig: 'TH • Câu 21', type: 'mcq', q: 'Đối với hình chiếu vuông góc, hình chiếu cạnh nhận được từ hướng chiếu nào sau đây?', opts: ['Hướng chiếu từ trước.', 'Hướng chiếu từ sau.', 'Hướng chiếu từ trên.', 'Hướng chiếu từ trái.'], ans: 3, exp: 'Từ trái → Hình chiếu cạnh.' },
+      { id: 'b9-th22', lesson: 'b9', orig: 'TH • Câu 22', type: 'mcq', q: 'Hình chiếu cạnh cho ta biết kích thước chiều nào?', opts: ['Chiều dài, rộng.', 'Chiều dài, cao.', 'Chiều rộng, cao.', 'Cả 3 chiều.'], ans: 2, exp: 'Hình chiếu cạnh thể hiện Chiều rộng và Chiều cao.' },
+      { id: 'b9-th23', lesson: 'b9', orig: 'TH • Câu 23', type: 'mcq', q: 'Hình chiếu bằng cho ta biết kích thước chiều nào?', opts: ['Chiều dài, rộng.', 'Chiều dài, cao.', 'Chiều rộng, cao.', 'Cả 3 chiều.'], ans: 0, exp: 'Hình chiếu bằng thể hiện Chiều dài và Chiều rộng.' },
+      { id: 'b9-th24', lesson: 'b9', orig: 'TH • Câu 24', type: 'mcq', q: 'Hình chiếu đứng cho ta biết kích thước chiều nào?', opts: ['Chiều dài, rộng.', 'Chiều dài, cao.', 'Chiều rộng, cao.', 'Cả 3 chiều.'], ans: 1, exp: 'Hình chiếu đứng thể hiện Chiều dài và Chiều cao.' },
+
+      // --- 3. VẬN DỤNG (4 câu: Câu 1–4) ---
+      { id: 'b9-vd1', lesson: 'b9', orig: 'VD • Câu 1', type: 'mcq', q: 'Từ hình 9.2 đến hình 9.5 mô tả phương pháp chiếu góc thứ nhất. Sắp xếp đúng thứ tự: (a) Đặt vật thể vào góc P1, P2, P3; (b) Quay P2 quanh Ox 90° và P3 quanh Oz 90°; (c) Chiếu vật thể lên P1, P2, P3 được A, B, C.', opts: ['a – c – b.', 'a – b – c.', 'b – a – c.', 'b – c – a.'], ans: 0, exp: 'Đặt vật thể (a) → Chiếu lên 3 mặt phẳng (c) → Quay trải phẳng (b).' },
+      { id: 'b9-vd2', lesson: 'b9', orig: 'VD • Câu 2', type: 'mcq', q: 'Trên hình 9.3, người quan sát đứng ở hướng chiếu từ trước. Mối quan hệ vị trí giữa người quan sát, mặt phẳng hình chiếu P1 và vật thể là:', opts: ['Vật thể ở giữa người quan sát với mặt phẳng hình chiếu P1.', 'Vật thể ở giữa người quan sát với mặt phẳng hình chiếu P2.', 'Mặt phẳng P1 ở giữa người quan sát và vật thể.', 'Đáp án khác.'], ans: 0, exp: 'Ở góc chiếu thứ nhất, vật thể luôn nằm giữa mắt người quan sát và mặt phẳng chiếu P1.' },
+      { id: 'b9-vd3', lesson: 'b9', orig: 'VD • Câu 3', type: 'mcq', svg: 'ortho', q: 'Quan sát hình 9.5 và nêu mối quan hệ về vị trí giữa các hình chiếu A, B, C trong phương pháp chiếu góc thứ nhất:', opts: ['Hình chiếu A ở góc trên bên trái; hình chiếu C ở phía bên phải hình chiếu A; hình chiếu B ở phía dưới hình chiếu A.', 'Hình chiếu A ở góc trên bên phải; hình chiếu C ở phía bên phải A; hình chiếu B ở phía dưới A.', 'Hình chiếu A ở góc trên bên trái; hình chiếu C ở phía bên trái A; hình chiếu B ở phía trên A.', 'Đáp án khác.'], ans: 0, exp: 'A (trên trái), B (dưới A), C (bên phải A).' },
+      { id: 'b9-vd4', lesson: 'b9', orig: 'VD • Câu 4', type: 'mcq', svg: 'ortho', q: 'Quan sát hình 9.6 và phát biểu cách xác định các kích thước m và n của hình chiếu cạnh:', opts: ['m – chiều cao; n – chiều rộng.', 'm – chiều rộng; n – chiều cao.', 'm – chiều dài; n – chiều rộng.', 'm – chiều rộng; n – chiều dài.'], ans: 1, exp: 'Trên hình chiếu cạnh: chiều ngang m bằng chiều rộng, chiều đứng n bằng chiều cao.' },
+
+      // --- PHẦN 2. ĐÚNG SAI BÀI 9 (5 câu) ---
+      {
+        id: 'b9-tf1', lesson: 'b9', orig: 'ĐS • Câu 1', type: 'tf',
+        title: 'Thảo luận về cách xây dựng hình chiếu vuông góc theo phương pháp chiếu góc thứ nhất: Hình chiếu đứng nhận được từ hướng chiếu nào?',
+        items: [
+          { key: 'a', text: 'Hướng chiếu từ trước.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Hướng chiếu từ sau.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Hướng chiếu từ trên.', ans: false, exp: 'Sai — Từ trên cho hình chiếu bằng.' },
+          { key: 'd', text: 'Hướng chiếu từ trái.', ans: false, exp: 'Sai — Từ trái cho hình chiếu cạnh.' }
+        ]
+      },
+      {
+        id: 'b9-tf2', lesson: 'b9', orig: 'ĐS • Câu 2', type: 'tf',
+        title: 'Cho vật thể gồm đế hộp chữ nhật cao 100 mm (có 4 lỗ tròn 4 góc và 1 rãnh mặt trái) gắn khối hình trụ cao 150 mm ở giữa cùng các hình chiếu A, B, C, D (trang 33):',
+        items: [
+          { key: 'a', text: 'Vật thể được tạo bởi khối hình trụ và hình hộp chữ nhật.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Hình chiếu bằng của vật thể là hình A.', ans: false, exp: 'Sai — Hình chiếu bằng đúng là hình B (có đủ 4 lỗ tròn và 1 rãnh bên trái).' },
+          { key: 'c', text: 'Hình chiếu đứng của vật thể là hình D.', ans: true, exp: 'Đúng — Hình D thể hiện đủ nét đứt các lỗ trụ và rãnh.' },
+          { key: 'd', text: 'Vật thể có chiều cao là 350 mm.', ans: false, exp: 'Sai — Tổng chiều cao = 100 + 150 = 250 mm.' }
+        ]
+      },
+      {
+        id: 'b9-tf3', lesson: 'b9', orig: 'ĐS • Câu 3', type: 'tf',
+        title: 'Cho hình biểu diễn của vật thể có các kích thước 60, 30, 20, 15 và lỗ trụ đường kính 16 mm (trang 33–34):',
+        items: [
+          { key: 'a', text: 'Hình biểu diễn thể hiện hình chiếu vuông góc và hình chiếu phối cảnh của vật thể.', ans: false, exp: 'Sai — Thể hiện hình chiếu vuông góc và hình chiếu trục đo (không phải phối cảnh).' },
+          { key: 'b', text: 'Đường kính của khối trụ xuyên qua vật thể là 16 mm.', ans: true, exp: 'Đúng — Kích thước ghi rõ là 16.' },
+          { key: 'c', text: 'Để thể hiện rõ hơn kết cấu bên trong của vật thể, có thể bổ sung hình cắt trên hình chiếu đứng.', ans: true, exp: 'Đúng — Hình cắt đứng giúp nhìn rõ lỗ trụ xuyên qua.' },
+          { key: 'd', text: 'Để thể hiện rõ hơn kết cấu bên trong của vật thể, có thể bổ sung hình cắt trên hình chiếu bằng.', ans: false, exp: 'Sai.' }
+        ]
+      },
+      {
+        id: 'b9-tf4', lesson: 'b9', orig: 'ĐS • Câu 4', type: 'tf',
+        title: 'Trong giờ thảo luận nhóm về chủ đề “Hình cắt và mặt cắt”, một số học sinh đưa ra ý kiến:',
+        items: [
+          { key: 'a', text: 'Hình cắt và mặt cắt dùng để thể hiện hình dạng bên trong của vật thể.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Mặt cắt chập là mặt cắt vẽ bên ngoài hình chiếu tương ứng, mặt cắt rời vẽ ngay lên hình chiếu tương ứng.', ans: false, exp: 'Sai — Bị đảo ngược! Mặt cắt chập vẽ NGAY LÊN hình chiếu, mặt cắt rời vẽ BÊN NGOÀI.' },
+          { key: 'c', text: 'Hình cắt bán phần là phương án biểu diễn thường được lựa chọn đối với những vật thể có tính chất đối xứng.', ans: true, exp: 'Đúng.' },
+          { key: 'd', text: 'Hình cắt toàn bộ là phương án biểu diễn phù hợp duy nhất cho những vật thể có dạng hình trụ rỗng.', ans: false, exp: 'Sai — Hình trụ rỗng đối xứng thường dùng hình cắt bán phần để vừa thấy ngoài vừa thấy trong.' }
+        ]
+      },
+      {
+        id: 'b9-tf5', lesson: 'b9', orig: 'ĐS • Câu 5', type: 'tf', svg: 'ortho3',
+        title: 'Hình 9.7 và hình 9.8 mô tả phương pháp chiếu góc thứ ba. Xác định vị trí của vật thể so với các mặt phẳng hình chiếu:',
+        items: [
+          { key: 'a', text: 'Vật thể nằm ở phía sau mặt phẳng P1, vật thể nằm phía dưới mặt phẳng P2.', ans: false, exp: 'Sai — Chưa đầy đủ (thiếu P3).' },
+          { key: 'b', text: 'Vật thể nằm phía dưới mặt phẳng P2, vật thể nằm phía bên phải mặt phẳng P3.', ans: false, exp: 'Sai — Chưa đầy đủ (thiếu P1).' },
+          { key: 'c', text: 'Vật thể nằm ở phía sau mặt phẳng P1, vật thể nằm phía dưới mặt phẳng P2, vật thể nằm phía bên phải mặt phẳng P3.', ans: true, exp: 'Đúng — Đầy đủ cả 3 mặt phẳng chiếu P1, P2, P3.' },
+          { key: 'd', text: 'Vật thể nằm ở phía sau mặt phẳng P2, vật thể nằm phía dưới mặt phẳng P3, vật thể nằm phía bên phải mặt phẳng P1.', ans: false, exp: 'Sai thứ tự mặt phẳng.' }
+        ]
+      },
+
+      // =======================================================================
+      // BÀI 10: HÌNH CẮT VÀ MẶT CẮT — 45 TN (15 NB + 22 TH + 8 VD) + 4 ĐS
+      // =======================================================================
+      // --- 1. NHẬN BIẾT (15 câu) ---
+      { id: 'b10-nb1', lesson: 'b10', orig: 'NB • Câu 1', type: 'mcq', q: 'Khái niệm chung về hình cắt, mặt cắt:', opts: ['Dùng để thể hiện các cấu tạo bên trong của vật thể.', 'Dùng để thể hiện các cấu tạo bên ngoài của vật thể.', 'Dùng để thể hiện các cấu tạo bên trong và bên ngoài của vật thể.', 'Đáp án khác.'], ans: 0, exp: 'Hình cắt và mặt cắt dùng để thể hiện cấu tạo bên trong của vật thể.' },
+      { id: 'b10-nb2', lesson: 'b10', orig: 'NB • Câu 2', type: 'mcq', q: 'Hình cắt có mấy phân loại?', opts: ['2.', '3.', '4.', '5.'], ans: 1, exp: '3 loại: Hình cắt toàn bộ, hình cắt bán phần, hình cắt cục bộ.' },
+      { id: 'b10-nb3', lesson: 'b10', orig: 'NB • Câu 3', type: 'mcq', q: 'Có mấy loại mặt cắt?', opts: ['2.', '3.', '4.', '5.'], ans: 0, exp: '2 loại: Mặt cắt rời và mặt cắt chập.' },
+      { id: 'b10-nb4', lesson: 'b10', orig: 'NB • Câu 4', type: 'mcq', q: 'Kí hiệu mặt cắt và hình cắt bao gồm:', opts: ['Vị trí mặt phẳng cắt vẽ bằng nét gạch dài chấm đậm (nét cắt).', 'Hướng chiếu là hai mũi tên vẽ vuông góc với nét cắt.', 'Tên hình cắt, mặt cắt viết bằng chữ hoa ở bên cạnh nét cắt và ở phía trên hình cắt, mặt cắt.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 đều là thành phần bắt buộc của kí hiệu cắt.' },
+      { id: 'b10-nb5', lesson: 'b10', orig: 'NB • Câu 5', type: 'mcq', q: 'Khái niệm mặt cắt:', opts: ['Hình biểu diễn đường bao ngoài của vật thể nằm trên mặt phẳng cắt.', 'Hình biểu diễn mặt cắt và đường bao của vật thể sau mặt phẳng cắt.', 'Cả A và B.', 'Đáp án khác.'], ans: 0, exp: 'Mặt cắt chỉ biểu diễn phần vật thể nằm trên mặt phẳng cắt.' },
+      { id: 'b10-nb6', lesson: 'b10', orig: 'NB • Câu 6', type: 'mcq', q: 'Khái niệm hình cắt:', opts: ['Hình biểu diễn đường bao ngoài của vật thể nằm trên mặt phẳng cắt.', 'Hình biểu diễn mặt cắt và đường bao của vật thể sau mặt phẳng cắt.', 'Hình biểu diễn mặt cắt và đường bao ngoài của vật thể nằm trên mặt phẳng cắt.', 'Đáp án khác.'], ans: 1, exp: 'Hình cắt gồm mặt cắt + hình chiếu phần vật thể phía sau mặt phẳng cắt.' },
+      { id: 'b10-nb7', lesson: 'b10', orig: 'NB • Câu 7', type: 'mcq', q: 'Các loại mặt cắt:', opts: ['Mặt cắt rời.', 'Mặt cắt chập.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Gồm mặt cắt rời và mặt cắt chập.' },
+      { id: 'b10-nb8', lesson: 'b10', orig: 'NB • Câu 8', type: 'mcq', q: 'Phân loại hình cắt:', opts: ['Hình cắt toàn bộ, hình cắt bán phần.', 'Hình cắt bán phần, hình cắt cục bộ.', 'Hình cắt toàn bộ, hình cắt cục bộ.', 'Cả 3 ý trên.'], ans: 3, exp: 'Đủ cả 3 loại: toàn bộ, bán phần, cục bộ.' },
+      { id: 'b10-nb9', lesson: 'b10', orig: 'NB • Câu 9', type: 'mcq', q: 'Khái niệm mặt cắt rời:', opts: ['Là mặt cắt vẽ ở ngoài hình chiếu.', 'Là mặt cắt được vẽ ngay trên hình chiếu.', 'Là hình cắt sử dụng một mặt phẳng cắt để cắt toàn bộ vật thể.', 'Là hình biểu diễn với một nửa là hình chiếu, một nửa là hình cắt.'], ans: 0, exp: 'Mặt cắt rời được vẽ tách ra ngoài hình chiếu.' },
+      { id: 'b10-nb10', lesson: 'b10', orig: 'NB • Câu 10', type: 'mcq', q: 'Khái niệm mặt cắt chập:', opts: ['Là mặt cắt vẽ ở ngoài hình chiếu.', 'Là mặt cắt được vẽ ngay trên hình chiếu.', 'Là hình cắt sử dụng một mặt phẳng cắt để cắt toàn bộ vật thể.', 'Là hình biểu diễn với một nửa là hình chiếu, một nửa là hình cắt.'], ans: 1, exp: 'Mặt cắt chập được vẽ ngay trên hình chiếu.' },
+      { id: 'b10-nb11', lesson: 'b10', orig: 'NB • Câu 11', type: 'mcq', q: 'Khái niệm hình cắt toàn bộ:', opts: ['Là hình biểu diễn với một nửa là hình chiếu, một nửa đối xứng kia là hình cắt.', 'Là hình biểu diễn một phần của vật thể dưới dạng hình cắt ghép bằng nét lượn sóng mảnh.', 'Là hình cắt sử dụng một mặt phẳng cắt để cắt toàn bộ vật thể.', 'Đáp án khác.'], ans: 2, exp: 'Hình cắt toàn bộ dùng một mặt phẳng cắt để cắt toàn bộ vật thể.' },
+      { id: 'b10-nb12', lesson: 'b10', orig: 'NB • Câu 12', type: 'mcq', q: 'Khái niệm hình cắt bán phần:', opts: ['Là hình biểu diễn với một nửa là hình chiếu, một nửa đối xứng kia là hình cắt, được sử dụng khi vật thể đối xứng.', 'Là hình biểu diễn một phần của vật thể dưới dạng hình cắt ghép bằng nét lượn sóng mảnh.', 'Là hình cắt sử dụng một mặt phẳng cắt để cắt toàn bộ vật thể.', 'Đáp án khác.'], ans: 0, exp: 'Hình cắt bán phần (một nửa) dùng cho vật thể đối xứng.' },
+      { id: 'b10-nb13', lesson: 'b10', orig: 'NB • Câu 13', type: 'mcq', q: 'Khái niệm hình cắt cục bộ:', opts: ['Là hình biểu diễn với một nửa là hình chiếu, một nửa đối xứng kia là hình cắt.', 'Là hình biểu diễn một phần của vật thể dưới dạng hình cắt, được ghép với hình chiếu của phần còn lại bằng nét lượn sóng mảnh.', 'Là hình cắt sử dụng một mặt phẳng cắt để cắt toàn bộ vật thể.', 'Đáp án khác.'], ans: 1, exp: 'Hình cắt cục bộ giới hạn bằng nét lượn sóng mảnh.' },
+      { id: 'b10-nb14', lesson: 'b10', orig: 'NB • Câu 14', type: 'mcq', q: 'Các bước vẽ hình cắt, mặt cắt gồm mấy bước?', opts: ['2.', '3.', '4.', '5.'], ans: 1, exp: 'Gồm 3 bước: (1) Đọc bản vẽ HCVG → (2) Xác định vị trí cắt → (3) Vẽ hình cắt, mặt cắt.' },
+      { id: 'b10-nb15', lesson: 'b10', orig: 'NB • Câu 15', type: 'mcq', q: 'Quy định đặt tên cho mặt cắt và hình cắt:', opts: ['Đặt tên bởi chữ cái in thường.', 'Đặt tên bởi chữ cái viết hoa, được đặt bên cạnh mũi tên chỉ hướng chiếu.', 'Đặt tên bởi cặp chữ cái viết hoa, được đặt bên cạnh mũi tên chỉ hướng chiếu.', 'Không có quy định cụ thể.'], ans: 1, exp: 'Bên cạnh mỗi mũi tên hướng chiếu đặt chữ cái viết hoa (VD: A); phía trên hình cắt/mặt cắt ghi A–A.' },
+
+      // --- 2. THÔNG HIỂU (22 câu: Câu 1–3, Câu 5–23 theo đúng đề cương) ---
+      { id: 'b10-th1', lesson: 'b10', orig: 'TH • Câu 1', type: 'mcq', q: 'Vị trí của mặt phẳng cắt được vẽ bằng:', opts: ['Nét gạch dài-chấm-đậm và có mũi tên chỉ hướng chiếu.', 'Nét gạch dài và có mũi tên chỉ hướng chiếu.', 'Nét liền mảnh và có mũi tên chỉ hướng chiếu.', 'Đáp án khác.'], ans: 0, exp: 'Nét cắt là nét gạch dài-chấm-đậm kèm mũi tên chỉ hướng chiếu.' },
+      { id: 'b10-th2', lesson: 'b10', orig: 'TH • Câu 2', type: 'mcq', svg: 'section', q: 'Quan sát hình vẽ (mặt cắt trục trụ có rãnh vát tách vẽ riêng phía dưới hình chiếu, trang 37): Hình vẽ biểu thị mặt cắt nào?', opts: ['Mặt cắt rời.', 'Mặt cắt chập.', 'Cả A và B.', 'Đáp án khác.'], ans: 0, exp: 'Mặt cắt tách vẽ riêng bên ngoài hình chiếu → Mặt cắt rời.' },
+      { id: 'b10-th3', lesson: 'b10', orig: 'TH • Câu 3', type: 'mcq', q: 'Hình vẽ A–A (có phần gạch vật liệu bên trong VÀ đường bao khung hình chữ nhật phía sau, trang 37) là hình cắt hay mặt cắt?', opts: ['Mặt cắt.', 'Hình cắt.', 'Cả A và B.', 'Chưa xác định được.'], ans: 1, exp: 'Có vẽ thêm phần đường bao phía sau mặt phẳng cắt → đó là Hình cắt.' },
+      { id: 'b10-th5', lesson: 'b10', orig: 'TH • Câu 5', type: 'mcq', svg: 'sectionTypes', q: 'Hình vẽ vật thể hộp rỗng bị cắt dọc toàn bộ (trang 37) biểu thị:', opts: ['Hình cắt toàn bộ.', 'Mặt cắt chập.', 'Hình cắt một nửa.', 'Mặt cắt rời.'], ans: 0, exp: 'Một mặt phẳng cắt đi xuyên qua toàn bộ vật thể → Hình cắt toàn bộ.' },
+      { id: 'b10-th6', lesson: 'b10', orig: 'TH • Câu 6', type: 'mcq', q: 'Hình vẽ thanh dầm chữ I bị cắt bởi mặt phẳng, chỉ gạch vật liệu tiết diện chữ I (trang 37) biểu thị:', opts: ['Hình cắt toàn bộ.', 'Mặt cắt chập.', 'Hình cắt một nửa.', 'Mặt cắt rời.'], ans: 3, exp: 'Biểu diễn tiết diện chữ I rời khỏi vật thể → Mặt cắt rời.' },
+      { id: 'b10-th7', lesson: 'b10', orig: 'TH • Câu 7', type: 'mcq', q: 'Bước đầu tiên khi vẽ hình cắt, mặt cắt:', opts: ['Vẽ hình cắt, mặt cắt.', 'Xác định vị trí cắt.', 'Đọc bản vẽ các hình chiếu vuông góc.', 'Đáp án khác.'], ans: 2, exp: 'Bước 1 luôn là Đọc bản vẽ các hình chiếu vuông góc để hình dung cấu tạo vật thể.' },
+      { id: 'b10-th8', lesson: 'b10', orig: 'TH • Câu 8', type: 'mcq', q: 'Khi vẽ hình cắt, mặt cắt, ta cần phải làm gì?', opts: ['Tưởng tượng bỏ đi phần vật thể giữa người quan sát và mặt phẳng cắt.', 'Chiếu phần vật thể còn lại lên mặt phẳng song song với mặt phẳng cắt nhận được hình cắt.', 'Phần vật thể nằm trên mặt phẳng cắt tưởng tượng là mặt cắt.', 'Cả 3 ý trên.'], ans: 3, exp: 'Cả 3 đều đúng bản chất hình thành mặt cắt và hình cắt.' },
+      { id: 'b10-th9', lesson: 'b10', orig: 'TH • Câu 9', type: 'mcq', q: 'Khi đọc bản vẽ các hình chiếu vuông góc (Bước 1 vẽ hình cắt), ta cần làm gì?', opts: ['Hình dung ra được hình dáng và cấu tạo của vật thể.', 'Cắt qua vị trí rỗng cần biểu diễn.', 'Cả A và B.', 'Đáp án khác.'], ans: 0, exp: 'Đọc bản vẽ để hình dung hình dáng, cấu tạo vật thể (cắt qua vị trí rỗng là Bước 2).' },
+      { id: 'b10-th10', lesson: 'b10', orig: 'TH • Câu 10', type: 'mcq', svg: 'sectionTypes', q: 'Quan sát sơ đồ minh họa: Hình biểu diễn một nửa là hình chiếu, một nửa đối xứng kia là hình cắt biểu thị loại hình cắt nào?', opts: ['Hình cắt toàn bộ.', 'Hình cắt bán phần.', 'Hình cắt cục bộ.', 'Không xác định được.'], ans: 1, exp: 'Vật thể đối xứng vẽ 1/2 hình chiếu và 1/2 hình cắt là Hình cắt bán phần.' },
+      { id: 'b10-th11', lesson: 'b10', orig: 'TH • Câu 11', type: 'mcq', q: 'Điền từ thích hợp vào chỗ chấm: "...(1)... là hình biểu diễn phần vật thể nằm trên ...(2)...; ...(3)... là hình biểu diễn bao gồm mặt cắt và ...(4)... của phần vật thể còn lại."', opts: ['Mặt cắt / mặt phẳng cắt / Hình cắt / hình chiếu.', 'Mặt cắt / hình chiếu / Hình cắt / mặt phẳng cắt.', 'Hình cắt / hình chiếu / Mặt cắt / mặt phẳng cắt.', 'Hình cắt / mặt phẳng cắt / Mặt cắt / hình chiếu.'], ans: 0, exp: 'Khớp định nghĩa chuẩn SGK.' },
+      { id: 'b10-th12', lesson: 'b10', orig: 'TH • Câu 12', type: 'mcq', q: 'Mặt cắt rời được sử dụng khi nào?', opts: ['Không quy định cụ thể.', 'Khi đường bao mặt cắt phức tạp.', 'Khi đường bao mặt cắt đơn giản.', 'Cả B và C.'], ans: 1, exp: 'Đường bao phức tạp → dùng Mặt cắt rời để tránh làm rối hình chiếu.' },
+      { id: 'b10-th13', lesson: 'b10', orig: 'TH • Câu 13', type: 'mcq', q: 'Khi đường bao mặt cắt đơn giản, ta sử dụng:', opts: ['Mặt cắt chập.', 'Mặt cắt rời.', 'Hình cắt toàn bộ.', 'Hình cắt cục bộ.'], ans: 0, exp: 'Đường bao đơn giản → dùng Mặt cắt chập vẽ ngay lên hình chiếu.' },
+      { id: 'b10-th14', lesson: 'b10', orig: 'TH • Câu 14', type: 'mcq', q: 'Đường bao ngoài của mặt cắt chập được vẽ bằng:', opts: ['Nét đứt mảnh.', 'Nét liền mảnh.', 'Nét lượn sóng.', 'Nét gạch dài chấm mảnh.'], ans: 1, exp: 'Mặt cắt chập vẽ bằng nét liền mảnh; mặt cắt rời vẽ bằng nét liền đậm.' },
+      { id: 'b10-th15', lesson: 'b10', orig: 'TH • Câu 15', type: 'mcq', q: 'Đường giới hạn của hình cắt cục bộ được vẽ bằng:', opts: ['Nét đứt mảnh.', 'Nét liền mảnh.', 'Nét lượn sóng.', 'Nét gạch dài chấm mảnh.'], ans: 2, exp: 'Đường giới hạn của hình cắt cục bộ vẽ bằng nét lượn sóng.' },
+      { id: 'b10-th16', lesson: 'b10', orig: 'TH • Câu 16', type: 'mcq', q: 'Mặt cắt là hình biểu diễn:', opts: ['phần nằm trên mặt phẳng cắt.', 'phần còn lại của vật thể trước mặt phẳng cắt.', 'phần còn lại của vật thể sau mặt phẳng cắt.', 'phần bỏ đi của vật thể.'], ans: 0, exp: 'Mặt cắt chỉ biểu diễn phần nằm trên mặt phẳng cắt.' },
+      { id: 'b10-th17', lesson: 'b10', orig: 'TH • Câu 17', type: 'mcq', q: 'Hình cắt là hình biểu diễn:', opts: ['phần bỏ đi của vật thể.', 'phần còn lại của vật thể trước mặt phẳng cắt.', 'phần còn lại của vật thể sau mặt phẳng cắt.', 'phần nằm trên mặt phẳng cắt.'], ans: 2, exp: 'Hình cắt biểu diễn phần nằm trên và phần còn lại của vật thể sau mặt phẳng cắt.' },
+      { id: 'b10-th18', lesson: 'b10', orig: 'TH • Câu 18', type: 'mcq', q: 'Mặt cắt nào được vẽ ngay trên hình chiếu?', opts: ['Mặt cắt chập.', 'Mặt cắt cục bộ.', 'Mặt cắt rời.', 'Mặt cắt toàn bộ.'], ans: 0, exp: 'Mặt cắt chập vẽ ngay trên hình chiếu.' },
+      { id: 'b10-th19', lesson: 'b10', orig: 'TH • Câu 19', type: 'mcq', q: 'Mặt cắt nào được vẽ bên ngoài hình chiếu?', opts: ['Mặt cắt chập.', 'Mặt cắt cục bộ.', 'Mặt cắt rời.', 'Mặt cắt toàn bộ.'], ans: 2, exp: 'Mặt cắt rời vẽ bên ngoài hình chiếu.' },
+      { id: 'b10-th20', lesson: 'b10', orig: 'TH • Câu 20', type: 'mcq', q: 'Đối với vật thể chỉ có một phần phức tạp, ta dùng hình cắt nào sau đây?', opts: ['Hình cắt toàn bộ.', 'Hình cắt cục bộ.', 'Hình cắt một nửa.', 'Hình cắt bậc.'], ans: 1, exp: 'Dùng Hình cắt cục bộ (riêng phần).' },
+      { id: 'b10-th21', lesson: 'b10', orig: 'TH • Câu 21', type: 'mcq', q: 'Đối với vật thể đối xứng, ta dùng hình cắt nào sau đây?', opts: ['Hình cắt toàn bộ.', 'Hình cắt cục bộ.', 'Hình cắt một nửa.', 'Hình cắt bậc.'], ans: 2, exp: 'Dùng Hình cắt một nửa (bán phần / kết hợp).' },
+      { id: 'b10-th22', lesson: 'b10', orig: 'TH • Câu 22', type: 'mcq', q: 'Đối với hình cắt một nửa (kết hợp), đường phân cách giữa hình cắt với hình chiếu được vẽ bằng:', opts: ['nét gạch chấm mảnh.', 'nét liền mảnh.', 'nét lượn sóng.', 'nét đứt mảnh.'], ans: 0, exp: 'Đường phân cách là trục đối xứng, vẽ bằng nét gạch chấm mảnh.' },
+      { id: 'b10-th23', lesson: 'b10', orig: 'TH • Câu 23', type: 'mcq', q: 'Đối với hình cắt cục bộ (riêng phần), đường giới hạn giữa hình cắt với hình chiếu được vẽ bằng:', opts: ['nét gạch chấm mảnh.', 'nét liền mảnh.', 'nét lượn sóng.', 'nét đứt mảnh.'], ans: 2, exp: 'Đường giới hạn hình cắt cục bộ vẽ bằng nét lượn sóng.' },
+
+      // --- 3. VẬN DỤNG (8 câu) ---
+      { id: 'b10-vd1', lesson: 'b10', orig: 'VD • Câu 1', type: 'mcq', q: 'Hình 10.1a, b cùng biểu diễn một vật thể (trang 40). Sự khác nhau của hai hình này là:', opts: ['Hình a – hình chiếu của vật thể; Hình b – hình cắt, mặt cắt của vật thể.', 'Hình a – hình cắt, mặt cắt của vật thể; Hình b – hình chiếu của vật thể.', 'Hình a – hình chiếu của vật thể; Hình b – chỉ là mặt cắt của vật thể.', 'Đáp án khác.'], ans: 0, exp: 'Hình 10.1a chỉ dùng nét đứt trên hình chiếu; hình 10.1b dùng hình cắt đứng có gạch vật liệu làm rõ lỗ bậc bên trong.' },
+      { id: 'b10-vd2', lesson: 'b10', orig: 'VD • Câu 2', type: 'mcq', q: 'Quan sát Hình 10.2 (trang 40) và sắp xếp trình tự các hình a, b, c, d, e, g theo đúng trình tự hình thành mặt cắt, hình cắt:', opts: ['c – b – d – e – g – a.', 'c – a – g – e – b – d.', 'c – b – a – e – g – d.', 'c – b – g – e – a – d.'], ans: 2, exp: 'Vật thể gốc (c) → đặt mp cắt (b) → bỏ nửa trước (a) → chiếu lên mp hình chiếu (e) → thu được mặt cắt (g) và hình cắt (d).' },
+      { id: 'b10-vd3', lesson: 'b10', orig: 'VD • Câu 3', type: 'mcq', q: 'Quan sát Hình 10.5 (Thân máy, trang 41): Hình 1 thuộc loại hình biểu diễn nào và tên gọi?', opts: ['Hình cắt A–A.', 'Mặt cắt A–A.', 'Mặt cắt B–B.', 'Hình cắt B–B.'], ans: 0, exp: 'Theo Hình 10.5 SGK KNTT: Hình 1 là Hình cắt A–A.' },
+      { id: 'b10-vd4', lesson: 'b10', orig: 'VD • Câu 4', type: 'mcq', q: 'Quan sát Hình 10.5 (Thân máy, trang 41): Hình 2 thuộc loại hình biểu diễn nào và tên gọi?', opts: ['Hình cắt A–A.', 'Mặt cắt A–A.', 'Mặt cắt B–B.', 'Hình cắt B–B.'], ans: 1, exp: 'Theo Hình 10.5 SGK KNTT: Hình 2 là Mặt cắt A–A.' },
+      { id: 'b10-vd5', lesson: 'b10', orig: 'VD • Câu 5', type: 'mcq', q: 'Quan sát Hình 10.5 (Thân máy, trang 41): Hình 3 thuộc loại hình biểu diễn nào và tên gọi?', opts: ['Hình cắt A–A.', 'Mặt cắt A–A.', 'Mặt cắt B–B.', 'Hình cắt B–B.'], ans: 3, exp: 'Theo Hình 10.5 SGK KNTT: Hình 3 là Hình cắt B–B.' },
+      { id: 'b10-vd6', lesson: 'b10', orig: 'VD • Câu 6', type: 'mcq', q: 'Quan sát Hình 10.5 (Thân máy, trang 41): Hình 4 (trong đề in nhầm là Hình 3 lặp lại) thuộc loại hình biểu diễn nào và tên gọi?', opts: ['Mặt cắt B–B.', 'Mặt cắt A–A.', 'Hình cắt B–B.', 'Hình cắt A–A.'], ans: 0, exp: 'Theo Hình 10.5 SGK KNTT: Hình 4 là Mặt cắt B–B.' },
+      { id: 'b10-vd7', lesson: 'b10', orig: 'VD • Câu 7', type: 'mcq', svg: 'section', q: 'Quan sát Hình 10.9 (Mặt cắt rời và mặt cắt chập): So sánh mức độ phức tạp của hai mặt cắt:', opts: ['Mặt cắt chập được dùng để biểu diễn mặt cắt có hình dạng đơn giản.', 'Mặt cắt rời được dùng để biểu diễn mặt cắt có hình dạng phức tạp.', 'Cả A và B.', 'Hai mặt cắt có độ phức tạp như nhau.'], ans: 2, exp: 'Đơn giản → mặt cắt chập; phức tạp → mặt cắt rời.' },
+      { id: 'b10-vd8', lesson: 'b10', orig: 'VD • Câu 8', type: 'mcq', q: 'Quan sát Hình 10.9b: Tại sao khi vẽ hình cắt đứng, nét cắt được vẽ trên hình chiếu bằng?', opts: ['Theo nét cắt, phần đặc mặt phẳng đi qua là khối hình chữ U; phần rỗng mặt phẳng đi qua là lỗ hình trụ.', 'Do vị trí hình cắt đứng, khi cắt theo hướng chiếu đó, vết mặt phẳng cắt nằm trên hình chiếu bằng của vật thể.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Cả A và B đều giải thích đúng vị trí vẽ nét cắt đứng trên hình chiếu bằng.' },
+
+      // --- PHẦN 2. ĐÚNG SAI BÀI 10 (4 câu) ---
+      {
+        id: 'b10-tf1', lesson: 'b10', orig: 'ĐS • Câu 1', type: 'tf',
+        title: 'Thảo luận về các loại hình cắt: “Hình biểu diễn với một nửa là hình chiếu, một nửa đối xứng kia là hình cắt, được sử dụng khi vật thể đối xứng”. Đây là khái niệm nào?',
+        items: [
+          { key: 'a', text: 'Hình cắt toàn bộ.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Hình cắt cục bộ.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Hình cắt một nửa.', ans: true, exp: 'Đúng.' },
+          { key: 'd', text: 'Hình cắt kết hợp.', ans: true, exp: 'Đúng — Tên gọi khác của hình cắt một nửa.' }
+        ]
+      },
+      {
+        id: 'b10-tf2', lesson: 'b10', orig: 'ĐS • Câu 2', type: 'tf',
+        title: 'Thảo luận: “Hình biểu diễn với một phần là hình cắt, phần còn lại là hình chiếu, được sử dụng khi vật thể có một phần phức tạp”. Đây là khái niệm nào?',
+        items: [
+          { key: 'a', text: 'Hình cắt cục bộ.', ans: true, exp: 'Đúng.' },
+          { key: 'b', text: 'Hình cắt toàn bộ.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Hình cắt một nửa.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Hình cắt riêng phần.', ans: true, exp: 'Đúng — Tên gọi khác của hình cắt cục bộ.' }
+        ]
+      },
+      {
+        id: 'b10-tf3', lesson: 'b10', orig: 'ĐS • Câu 3', type: 'tf', svg: 'section',
+        title: 'Quan sát Hình 10.9 và xác định: Nét vẽ đường bao quanh của mặt cắt rời (đề cương ghi Câu 2 lặp):',
+        items: [
+          { key: 'a', text: 'Nét liền đậm.', ans: true, exp: 'Đúng — Đường bao mặt cắt rời vẽ bằng nét liền đậm.' },
+          { key: 'b', text: 'Nét liền mảnh.', ans: false, exp: 'Sai — Đây là của mặt cắt chập.' },
+          { key: 'c', text: 'Nét lượn sóng mảnh.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Nét gạch dài chấm đậm.', ans: false, exp: 'Sai — Đây là nét cắt.' }
+        ]
+      },
+      {
+        id: 'b10-tf4', lesson: 'b10', orig: 'ĐS • Câu 4', type: 'tf', svg: 'section',
+        title: 'Quan sát Hình 10.9 và xác định: Nét vẽ đường bao quanh của mặt cắt chập (đề cương ghi Câu 3):',
+        items: [
+          { key: 'a', text: 'Nét liền đậm.', ans: false, exp: 'Sai — Đây là của mặt cắt rời.' },
+          { key: 'b', text: 'Nét liền mảnh.', ans: true, exp: 'Đúng — Đường bao mặt cắt chập vẽ bằng nét liền mảnh.' },
+          { key: 'c', text: 'Nét lượn sóng mảnh.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Nét gạch dài chấm đậm.', ans: false, exp: 'Sai.' }
+        ]
+      },
+
+      // =======================================================================
+      // BÀI 11: HÌNH CHIẾU TRỤC ĐO — 37 TN (15 NB + 13 TH + 9 VD) + 4 ĐS
+      // =======================================================================
+      // --- 1. NHẬN BIẾT (15 câu) ---
+      { id: 'b11-nb1', lesson: 'b11', orig: 'NB • Câu 1', type: 'mcq', q: 'Khái niệm hình chiếu trục đo:', opts: ['Là hình biểu diễn hai chiều của vật thể và được xây dựng bằng phép chiếu song song.', 'Là hình biểu diễn đồng thời cả ba chiều của vật thể và được xây dựng bằng phép chiếu song song.', 'Là hình được xây dựng bằng phép chiếu song song.', 'Đáp án khác.'], ans: 1, exp: 'HCTĐ biểu diễn đồng thời cả 3 chiều của vật thể bằng phép chiếu song song.' },
+      { id: 'b11-nb2', lesson: 'b11', orig: 'NB • Câu 2', type: 'mcq', q: 'Các trục tọa độ Oxyz gắn với vật thể theo các chiều nào?', opts: ['Chiều rộng.', 'Chiều dài.', 'Chiều cao.', 'Cả 3 ý trên.'], ans: 3, exp: 'Gắn theo cả 3 chiều dài, rộng, cao.' },
+      { id: 'b11-nb3', lesson: 'b11', orig: 'NB • Câu 3', type: 'mcq', q: 'Hình chiếu của vật thể thu được trên mặt phẳng hình chiếu được gọi là:', opts: ['Hình chiếu trục đo.', 'Hình chiếu của các trục tọa độ.', 'Hình chiếu vuông góc.', 'Đáp án khác.'], ans: 0, exp: 'Gọi là Hình chiếu trục đo.' },
+      { id: 'b11-nb4', lesson: 'b11', orig: 'NB • Câu 4', type: 'mcq', q: 'Các trục đo biểu thị:', opts: ['Biểu diễn một phần của vật thể dưới dạng hình cắt.', 'Hình chiếu vuông góc với mặt phẳng cắt.', 'Hình chiếu của các trục tọa độ.', 'Cả 3 ý trên.'], ans: 2, exp: 'Các trục đo O\'x\', O\'y\', O\'z\' là hình chiếu của các trục tọa độ Ox, Oy, Oz.' },
+      { id: 'b11-nb5', lesson: 'b11', orig: 'NB • Câu 5', type: 'mcq', q: 'Các trục O\'x\', O\'y\' và O\'z\' gọi là:', opts: ['Trục đo.', 'Hệ trục tọa độ.', 'Góc trục đo.', 'Đáp án khác.'], ans: 0, exp: 'Gọi là các trục đo.' },
+      { id: 'b11-nb6', lesson: 'b11', orig: 'NB • Câu 6', type: 'mcq', q: 'Góc giữa các trục đo x\'O\'y\', y\'O\'z\', z\'O\'x\' gọi là:', opts: ['Trục đo.', 'Hệ trục tọa độ.', 'Góc trục đo.', 'Đáp án khác.'], ans: 2, exp: 'Gọi là các góc trục đo.' },
+      { id: 'b11-nb7', lesson: 'b11', orig: 'NB • Câu 7', type: 'mcq', q: 'Khái niệm hệ số biến dạng:', opts: ['Tỉ số độ dài hình chiếu một đoạn thẳng song song hoặc nằm trên trục tọa độ với độ dài thực tế của đoạn thẳng.', 'Tỉ số độ dài hình chiếu một đoạn thẳng song song với độ dài thực tế của đoạn thẳng.', 'Tỉ số độ dài hình chiếu của một đoạn thẳng nằm trên trục tọa độ với độ dài thực tế của đoạn thẳng.', 'Đáp án khác.'], ans: 0, exp: 'A là định nghĩa đầy đủ nhất (song song HOẶC nằm trên trục tọa độ).' },
+      { id: 'b11-nb8', lesson: 'b11', orig: 'NB • Câu 8', type: 'mcq', q: 'p = O\'A\' / OA là hệ số nào?', opts: ['Hệ số biến dạng theo trục Oy.', 'Hệ số biến dạng theo trục O\'y\'.', 'Hệ số biến dạng theo trục Ox.', 'Hệ số biến dạng theo trục O\'x\'.'], ans: 3, exp: 'p là hệ số biến dạng theo trục đo O\'x\'.' },
+      { id: 'b11-nb9', lesson: 'b11', orig: 'NB • Câu 9', type: 'mcq', q: 'q = O\'B\' / OB (đề in nhầm chữ p) là hệ số biến dạng nào?', opts: ['Hệ số biến dạng theo trục Oy.', 'Hệ số biến dạng theo trục O\'y\'.', 'Hệ số biến dạng theo trục Ox.', 'Hệ số biến dạng theo trục O\'x\'.'], ans: 1, exp: 'O\'B\'/OB là hệ số biến dạng q theo trục đo O\'y\'.' },
+      { id: 'b11-nb10', lesson: 'b11', orig: 'NB • Câu 10', type: 'mcq', q: 'Có bao nhiêu hệ số biến dạng?', opts: ['2.', '3.', '4.', '5.'], ans: 1, exp: 'Có 3 hệ số biến dạng là p, q, r.' },
+      { id: 'b11-nb11', lesson: 'b11', orig: 'NB • Câu 11', type: 'mcq', q: 'Xác định: Hình chiếu trục đo vuông góc đều:', opts: ['Phương chiếu l vuông góc với mặt phẳng hình chiếu P.', 'Các trục tọa độ Ox, Oy, Oz làm với mặt phẳng hình chiếu P các góc bằng nhau.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Đáp ứng đồng thời cả hai điều kiện: l ⊥ P và 3 trục nghiêng đều với P.' },
+      { id: 'b11-nb12', lesson: 'b11', orig: 'NB • Câu 12', type: 'mcq', q: 'Xác định: Hình chiếu trục đo xiên góc cân:', opts: ['Mặt phẳng tọa độ xOz song song với mặt phẳng hình chiếu P, phương chiếu l không vuông góc với P.', 'Mặt phẳng tọa độ xOz vuông góc với mặt phẳng hình chiếu P, phương chiếu l không vuông góc với P.', 'Mặt phẳng tọa độ xOz song song với mặt phẳng hình chiếu P, phương chiếu l vuông góc với P.', 'Đáp án khác.'], ans: 0, exp: 'Xiên góc cân: xOz // P và phương chiếu l không vuông góc với P.' },
+      { id: 'b11-nb13', lesson: 'b11', orig: 'NB • Câu 13', type: 'mcq', q: 'Vẽ hình chiếu trục đo của vật thể gồm mấy bước?', opts: ['2.', '3.', '4.', '5.'], ans: 2, exp: 'Gồm 4 bước.' },
+      { id: 'b11-nb14', lesson: 'b11', orig: 'NB • Câu 14', type: 'mcq', q: 'Bước 1 của vẽ hình chiếu trục đo của vật thể là:', opts: ['Vẽ hình chiếu trục đo của hình hộp bao ngoài vật thể có kích thước dài a, rộng b, cao c.', 'Gắn hệ trục tọa độ Oxyz vào vật thể. Từ các hình chiếu vuông góc đã cho, phác họa hình dáng không gian của vật thể.', 'Tẩy các đường nét phụ, đường khuất, tô đậm các cạnh thấy.', 'Vẽ các thành phần của vật thể.'], ans: 1, exp: 'Bước 1: Gắn hệ trục tọa độ Oxyz và phác họa hình dáng không gian.' },
+      { id: 'b11-nb15', lesson: 'b11', orig: 'NB • Câu 15', type: 'mcq', q: 'Vẽ hình chiếu trục đo được chia thành mấy cách (nội dung) vẽ?', opts: ['2.', '3.', '4.', '5.'], ans: 0, exp: 'Gồm 2 nội dung: Vẽ HCTĐ của một điểm và Vẽ HCTĐ của vật thể.' },
+
+      // --- 2. THÔNG HIỂU (13 câu) ---
+      { id: 'b11-th1', lesson: 'b11', orig: 'TH • Câu 1', type: 'mcq', svg: 'axon', q: 'Quan sát hình vẽ (trang 44: khối hộp đặt nghiêng 3 trục đều, phương chiếu l vuông góc với P): Đây là loại hình chiếu nào?', opts: ['Hình chiếu trục đo vuông góc đều.', 'Hình chiếu trục đo xiên góc cân.', 'Hình chiếu toàn bộ.', 'Hình chiếu cục bộ.'], ans: 0, exp: '3 trục nghiêng đều và phương chiếu l ⊥ P → Hình chiếu trục đo vuông góc đều.' },
+      { id: 'b11-th2', lesson: 'b11', orig: 'TH • Câu 2', type: 'mcq', svg: 'axon', q: 'Quan sát hình vẽ (trang 45: mặt xOz song song P, phương chiếu l chiếu xiên vào P): Đây là hình chiếu nào?', opts: ['Hình chiếu trục đo vuông góc đều.', 'Hình chiếu trục đo xiên góc cân.', 'Hình chiếu của các trục tọa độ.', 'Đáp án khác.'], ans: 1, exp: 'Mặt xOz // P và phương chiếu l xiên → Hình chiếu trục đo xiên góc cân.' },
+      { id: 'b11-th3', lesson: 'b11', orig: 'TH • Câu 3', type: 'mcq', q: 'Quan sát hình a (2 hình chiếu phẳng đứng và bằng của giá chữ L) và hình b (hình 3D giá chữ L, trang 45): Xác định hình chiếu tương ứng:', opts: ['a – Hình chiếu trục đo; b – Hình chiếu vuông góc.', 'a – Hình chiếu vuông góc; b – Hình chiếu trục đo.', 'a – Hình chiếu vuông góc; b – Hình chiếu của các trục tọa độ.', 'Đáp án khác.'], ans: 1, exp: 'Hình a là 2 hình chiếu vuông góc (2D); hình b là hình chiếu trục đo (3D).' },
+      { id: 'b11-th4', lesson: 'b11', orig: 'TH • Câu 4', type: 'mcq', q: 'Có bao nhiêu bước vẽ hình chiếu trục đo của các đường tròn nằm trên mặt phẳng song song với các mặt tọa độ?', opts: ['2.', '3.', '4.', '5.'], ans: 1, exp: 'Gồm 3 bước: Xác định tâm → Vẽ trục dài, ngắn → Đặt thước elip và tô.' },
+      { id: 'b11-th5', lesson: 'b11', orig: 'TH • Câu 5', type: 'mcq', svg: 'axon', q: 'Quan sát hình vẽ (trang 46: khối hộp có mặt xOz song song P, tia chiếu xiên l): Đây là hình chiếu nào?', opts: ['Hình chiếu vuông góc.', 'Hình chiếu trục đo vuông góc đều.', 'Hình chiếu trục đo xiên góc cân.', 'Đáp án khác.'], ans: 2, exp: 'Mặt trước xOz song song với P → Hình chiếu trục đo xiên góc cân.' },
+      { id: 'b11-th6', lesson: 'b11', orig: 'TH • Câu 6', type: 'mcq', q: 'Phân loại vẽ hình chiếu trục đo:', opts: ['Vẽ hình chiếu trục đo của một điểm.', 'Vẽ hình chiếu trục đo của vật thể.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Gồm vẽ HCTĐ của một điểm và của vật thể.' },
+      { id: 'b11-th7', lesson: 'b11', orig: 'TH • Câu 7', type: 'mcq', q: 'Quan sát hình vẽ (trang 47: gắn hệ trục x, y, z màu đỏ lên 2 hình chiếu vuông góc): Đây là bước mấy trong vẽ hình chiếu trục đo của vật thể?', opts: ['Bước 1.', 'Bước 2.', 'Bước 3.', 'Đáp án khác.'], ans: 0, exp: 'Gắn hệ trục tọa độ Oxyz lên hình chiếu vuông góc là Bước 1.' },
+      { id: 'b11-th8', lesson: 'b11', orig: 'TH • Câu 8', type: 'mcq', q: 'Bước 1 của vẽ hình chiếu trục đo của vật thể là:', opts: ['Vẽ hình hộp chữ nhật bao ngoài vật thể.', 'Vẽ các thành phần của vật thể.', 'Gắn hệ trục và phác họa vật thể.', 'Đáp án khác.'], ans: 2, exp: 'Bước 1: Gắn hệ trục tọa độ và phác họa vật thể.' },
+      { id: 'b11-th9', lesson: 'b11', orig: 'TH • Câu 9', type: 'mcq', q: 'Quan sát hình vẽ (trang 47: vẽ hình hộp chữ nhật bao ngoài kích thước a, b/2, c và a, b, c trên 3 trục đo): Đây là bước mấy?', opts: ['Bước 1.', 'Bước 2.', 'Bước 3.', 'Đáp án khác.'], ans: 1, exp: 'Dựng hình hộp chữ nhật bao ngoài theo hệ số biến dạng là Bước 2.' },
+      { id: 'b11-th10', lesson: 'b11', orig: 'TH • Câu 10', type: 'mcq', q: 'Bước 2 của vẽ hình chiếu trục đo của vật thể là:', opts: ['Vẽ hình hộp chữ nhật bao ngoài vật thể.', 'Vẽ các thành phần của vật thể.', 'Gắn hệ trục và phác họa vật thể.', 'Đáp án khác.'], ans: 0, exp: 'Bước 2: Vẽ hình hộp chữ nhật bao ngoài vật thể.' },
+      { id: 'b11-th11', lesson: 'b11', orig: 'TH • Câu 11', type: 'mcq', q: 'Quan sát hình vẽ (trang 48: vẽ mặt vát góc f, c-g và lỗ tròn Øh vào bên trong hình hộp): Đây là bước mấy?', opts: ['Bước 1.', 'Bước 2.', 'Bước 3.', 'Bước 4.'], ans: 2, exp: 'Vẽ chi tiết các thành phần (mặt vát, lỗ tròn) vào hình hộp là Bước 3.' },
+      { id: 'b11-th12', lesson: 'b11', orig: 'TH • Câu 12', type: 'mcq', q: 'Bước 3 của vẽ hình chiếu trục đo của vật thể là:', opts: ['Vẽ hình hộp chữ nhật bao ngoài vật thể.', 'Vẽ các thành phần của vật thể.', 'Gắn hệ trục và phác họa vật thể.', 'Tẩy các đường nét phụ, đường khuất, tô đậm các cạnh thấy.'], ans: 1, exp: 'Bước 3: Vẽ các thành phần của vật thể (D là Bước 4).' },
+      { id: 'b11-th13', lesson: 'b11', orig: 'TH • Câu 13', type: 'mcq', q: 'Vẽ hình chiếu trục đo gồm:', opts: ['Vẽ hình chiếu trục đo của một điểm.', 'Vẽ hình chiếu trục đo của vật thể.', 'Cả A và B.', 'Đáp án khác.'], ans: 2, exp: 'Gồm vẽ HCTĐ của một điểm và vẽ HCTĐ của vật thể.' },
+
+      // --- 3. VẬN DỤNG (9 câu) ---
+      { id: 'b11-vd1', lesson: 'b11', orig: 'VD • Câu 1', type: 'mcq', q: 'Quan sát Hình 11.1 (trang 48: Hình 11.1a chỉ có 2 hình chiếu phẳng; Hình 11.1b kèm thêm hình chiếu trục đo 3D): Cách biểu diễn nào giúp người xem dễ hình dung về hình dạng vật thể hơn?', opts: ['Hình 11.1a.', 'Hình 11.1b.', 'Hai hình đều dễ nhìn như nhau.', 'Đáp án khác.'], ans: 1, exp: 'Hình 11.1b có thêm hình chiếu trục đo 3 chiều nên rất trực quan, dễ hình dung.' },
+      { id: 'b11-vd2', lesson: 'b11', orig: 'VD • Câu 2', type: 'mcq', q: 'Quan sát Hình 11.3 (trang 49): Các phép chiếu được sử dụng trên hình a và b là những phép chiếu gì?', opts: ['Hình a và b – Phép chiếu song song.', 'Hình a – Phép chiếu song song; Hình b – Phép chiếu vuông góc.', 'Hình a – Phép chiếu vuông góc; Hình b – Phép chiếu song song.', 'Đáp án khác.'], ans: 0, exp: 'Cả hai hình đều dùng các tia chiếu song song nhau theo phương l.' },
+      { id: 'b11-vd3', lesson: 'b11', orig: 'VD • Câu 3', type: 'mcq', q: 'Quan sát Hình 11.3: Vị trí vật thể ở Hình 11.3b đã thay đổi như thế nào so với Hình 11.3a?', opts: ['Hình a – Trục tọa độ Oxyz khi chiếu lên mặt phẳng chiếu thì không xuất hiện trục Ox (do Ox // l).', 'Hình b – Trục tọa độ Oxyz khi chiếu lên mặt phẳng chiếu, ta thu được đầy đủ 3 trục O\'x\'y\'z\'.', 'Cả A và B.', 'Không thay đổi.'], ans: 2, exp: 'Ở hình a trục Ox trùng phương chiếu nên bị suy biến thành điểm; ở hình b xoay vật thể đi nên thu được đủ 3 trục đo.' },
+      { id: 'b11-vd4', lesson: 'b11', orig: 'VD • Câu 4', type: 'mcq', q: 'Nhận xét về hình chiếu thu được ở hai Hình 11.3a và Hình 11.3b:', opts: ['Hình chiếu thu được ở hình a là một hình phẳng; hình chiếu thu được ở hình b cho thấy rõ hình dạng của vật thể.', 'Hình chiếu thu được ở hình a cho thấy rõ hình dạng vật thể; hình chiếu ở hình b là một hình phẳng.', 'Hình chiếu thu được ở cả 2 hình đều cho thấy rõ hình dạng vật thể.', 'Đáp án khác.'], ans: 0, exp: 'Hình a chỉ cho thấy 1 mặt phẳng; hình b thể hiện đồng thời cả 3 chiều nên thấy rõ hình dạng vật thể.' },
+      { id: 'b11-vd5', lesson: 'b11', orig: 'VD • Câu 5', type: 'mcq', q: 'Quan sát Hình 11.6 (trang 50): Phương trục dài của elip (1,22d) khi hình tròn nằm trên mặt phẳng song song với mặt xOy, yOz và zOx có vị trí tương đối thế nào so với các trục O\'z\', O\'x\', O\'y\' tương ứng?', opts: ['60°.', 'Vuông góc.', '30°.', '45°.'], ans: 1, exp: 'Phương trục dài của elip luôn vuông góc với trục đo còn lại.' },
+      { id: 'b11-vd6', lesson: 'b11', orig: 'VD • Câu 6', type: 'mcq', svg: 'axon', q: 'Hình chiếu trục đo xiên góc cân có góc trục đo:', opts: ['X\'O\'Y\' = Y\'O\'Z\' = X\'O\'Z\' = 120°.', 'X\'O\'Y\' = Y\'O\'Z\' = 135°; X\'O\'Z\' = 90°.', 'X\'O\'Y\' = Y\'O\'Z\' = 135°; Y\'O\'Z\' = 90°.', 'Y\'O\'Z\' = X\'O\'Z\' = 135°; X\'O\'Y\' = 90°.'], ans: 1, exp: 'Xiên góc cân có X\'O\'Z\' = 90° và hai góc còn lại bằng 135°.' },
+      { id: 'b11-vd7', lesson: 'b11', orig: 'VD • Câu 7', type: 'mcq', svg: 'axon', q: 'Hình chiếu trục đo vuông góc đều có góc trục đo:', opts: ['X\'O\'Y\' = Y\'O\'Z\' = X\'O\'Z\' = 120°.', 'X\'O\'Y\' = Y\'O\'Z\' = 135°; X\'O\'Z\' = 90°.', 'X\'O\'Y\' = Y\'O\'Z\' = 135°; Y\'O\'Z\' = 90°.', 'Y\'O\'Z\' = X\'O\'Z\' = 135°; X\'O\'Y\' = 90°.'], ans: 0, exp: 'Vuông góc đều có 3 góc trục đo bằng nhau và bằng 120°.' },
+      { id: 'b11-vd8', lesson: 'b11', orig: 'VD • Câu 8', type: 'mcq', svg: 'axon', q: 'Hình chiếu trục đo xiên góc cân có hệ số biến dạng:', opts: ['p = q = r = 1.', 'p = q = 1, r = 0,5.', 'p = r = 1, q = 0,5.', 'q = r = 1, p = 0,5.'], ans: 2, exp: 'Xiên góc cân: p = r = 1, q = 0,5.' },
+      { id: 'b11-vd9', lesson: 'b11', orig: 'VD • Câu 9', type: 'mcq', svg: 'axon', q: 'Hình chiếu trục đo vuông góc đều có hệ số biến dạng:', opts: ['p = q = r = 1.', 'p = q = 1, r = 0,5.', 'p = r = 1, q = 0,5.', 'q = r = 1, p = 0,5.'], ans: 0, exp: 'Vuông góc đều: p = q = r = 1 (quy ước).' },
+
+      // --- PHẦN 2. ĐÚNG SAI BÀI 11 (4 câu) ---
+      {
+        id: 'b11-tf1', lesson: 'b11', orig: 'ĐS • Câu 1', type: 'tf',
+        title: 'Sắp xếp đúng thứ tự các bước vẽ hình chiếu trục đo của các đường tròn (1: Chọn thước elip đặt trùng trục và tô; 2: Xác định tâm elip; 3: Vẽ các trục dài và trục ngắn của elip):',
+        items: [
+          { key: 'a', text: '2 – 1 – 3.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: '2 – 3 – 1.', ans: true, exp: 'Đúng — Xác định tâm (2) → Vẽ trục dài, trục ngắn (3) → Đặt thước elip và tô (1).' },
+          { key: 'c', text: '1 – 3 – 2.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: '3 – 1 – 2.', ans: false, exp: 'Sai.' }
+        ]
+      },
+      {
+        id: 'b11-tf2', lesson: 'b11', orig: 'ĐS • Câu 2', type: 'tf',
+        title: 'Để vẽ hình chiếu trục đo của các đường tròn nằm trên mặt phẳng song song với các mặt tọa độ, ta sử dụng dụng cụ:',
+        items: [
+          { key: 'a', text: 'Thước e-ke.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Thước parabol.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Thước elip.', ans: true, exp: 'Đúng.' },
+          { key: 'd', text: 'Thước hypebol.', ans: false, exp: 'Sai.' }
+        ]
+      },
+      {
+        id: 'b11-tf3', lesson: 'b11', orig: 'ĐS • Câu 3', type: 'tf',
+        title: 'Phát biểu nào sau đây đúng đối với hình chiếu trục đo vuông góc đều?',
+        items: [
+          { key: 'a', text: 'Phương chiếu song song với mặt phẳng hình chiếu.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Phương chiếu vuông góc với mặt phẳng hình chiếu.', ans: true, exp: 'Đúng — l ⊥ P.' },
+          { key: 'c', text: 'Phương chiếu không vuông góc với mặt phẳng hình chiếu.', ans: false, exp: 'Sai.' },
+          { key: 'd', text: 'Phương chiếu không song song với mặt phẳng hình chiếu.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        id: 'b11-tf4', lesson: 'b11', orig: 'ĐS • Câu 4', type: 'tf',
+        title: 'Phát biểu nào sau đây đúng đối với hình chiếu trục đo xiên góc cân?',
+        items: [
+          { key: 'a', text: 'Phương chiếu song song với mặt phẳng hình chiếu.', ans: false, exp: 'Sai.' },
+          { key: 'b', text: 'Phương chiếu vuông góc với mặt phẳng hình chiếu.', ans: false, exp: 'Sai.' },
+          { key: 'c', text: 'Phương chiếu không vuông góc với mặt phẳng hình chiếu.', ans: true, exp: 'Đúng.' },
+          { key: 'd', text: 'Phương chiếu không song song với mặt phẳng hình chiếu.', ans: true, exp: 'Đúng.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. TRẠNG THÁI ỨNG DỤNG & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'lo-luyen-cncn10-teo-v2';
+    const LESSON_MAP = new Map(LESSONS.map(l => [l.id, l]));
+
+    let mainTab = 'quiz';                              // 'quiz' | 'notes'
+    let pickerOpen = true;
+    let multiSelectMode = false;
+    let selectedLessons = new Set(LESSONS.map(l => l.id));
+    let questions = [...RAW_QUESTIONS];
+    let mockExamIds = [];
+    let typeFilter = 'all';                            // 'all' | 'mcq' | 'tf' | 'wrong'
+    let studyMode = 'practice';                        // 'practice' | 'exam'
+    let viewMode = 'focus';                            // 'focus' | 'list'
+    let focusIndex = 0;
+    let examSubmitted = false;
+    let mapOpen = false;
+    let userAnswers = {};                              // MCQ: { [id]: optIdx } | TF: { [id-key]: bool }
+
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        applyTheme(s.theme || 'ivory', false);
+        applyFontSize(s.size || 'md', false);
+        if (s.viewMode) viewMode = s.viewMode;
+        if (Array.isArraay(s.selectedLessons) && s.selectedLessons.length) {
+          selectedLessons = new Set(s.selectedLessons.filter(id => LESSON_MAP.has(id)));
+          if (selectedLessons.size === 0) selectedLessons = new Set(LESSONS.map(l => l.id));
+        }
+        if (s.userAnswers && typeof s.userAnswers === 'object') {
+          userAnswers = s.userAnswers;
+        }
+      } catch (e) {
+        applyTheme('ivory', false);
+        applyFontSize('md', false);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: document.documentElement.getAttribute('data-theme') || 'ivory',
+          size: document.documentElement.getAttribute('data-size') || 'md',
+          viewMode,
+          selectedLessons: [...selectedLessons],
+          userAnswers: studyMode === 'practice' ? userAnswers : undefined
+        }));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. TIỆN ÍCH CHUNG & BẢO VỆ MẮT
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function applyTheme(theme, notify = true) {
+      document.documentElement.setAttribute('data-theme', theme);
+      ['ivory', 'sage', 'dark'].forEach(t => {
+        const btn = document.getElementById(`theme-${t}`);
+        if (!btn) return;
+        btn.style.backgroundColor = t === theme ? 'var(--bg-card)' : 'transparent';
+        btn.style.color = t === theme ? 'var(--text-main)' : 'var(--text-muted)';
+        btn.style.boxShadow = t === theme ? '0 1px 3px rgba(0,0,0,0.08)' : 'none';
+      });
+      if (notify) {
+        const names = { ivory: 'Ngà Ấm', sage: 'Lục Dịu', dark: 'Đêm Êm' };
+        showToast(`Đã chuyển sang bảng màu ${names[theme]}`);
+        saveState();
+      }
+    }
+    function setTheme(t) { applyTheme(t, true); }
+
+    function applyFontSize(size, notify = true) {
+      document.documentElement.setAttribute('data-size', size);
+      ['sm', 'md', 'lg'].forEach(s => {
+        const btn = document.getElementById(`size-${s}`);
+        if (!btn) return;
+        btn.style.backgroundColor = s === size ? 'var(--bg-card)' : 'transparent';
+        btn.style.color = s === size ? 'var(--text-main)' : 'var(--text-muted)';
+        btn.style.boxShadow = s === size ? '0 1px 3px rgba(0,0,0,0.08)' : 'none';
+      });
+      if (notify) saveState();
+    }
+    function setFontSize(s) { applyFontSize(s, true); }
+
+    function switchMainTab(tab) {
+      mainTab = tab;
+      ['quiz', 'notes'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`mtab-${t}`);
+        btn.style.backgroundColor = t === tab ? 'var(--accent-2)' : 'var(--bg-subtle)';
+        btn.style.color = t === tab ? '#FAF7F0' : 'var(--text-muted)';
+      });
+      if (tab === 'notes') renderNotes();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. LOGIC BẢNG CHỌN BÀI ĐỂ ÔN
+    // =========================================================================
+    function toggleLessonPicker() {
+      pickerOpen = !pickerOpen;
+      document.getElementById('lesson-picker-panel').classList.toggle('hidden', !pickerOpen);
+      document.getElementById('picker-chevron').textContent = pickerOpen ? '▴' : '▾';
+    }
+
+    function toggleMultiSelectMode() {
+      multiSelectMode = !multiSelectMode;
+      const btn = document.getElementById('btn-multi-mode');
+      btn.textContent = multiSelectMode ? '☑ Đang chọn nhiều bài' : '☐ Chọn nhiều bài';
+      btn.style.backgroundColor = multiSelectMode ? 'var(--accent-2)' : 'transparent';
+      btn.style.color = multiSelectMode ? '#FAF7F0' : 'var(--text-main)';
+      btn.style.borderColor = multiSelectMode ? 'var(--accent-2)' : 'var(--border)';
+      renderLessonGrid();
+    }
+
+    function onClickLesson(lessonId) {
+      if (multiSelectMode) {
+        if (selectedLessons.has(lessonId)) {
+          if (selectedLessons.size === 1) {
+            showToast('Cần giữ chọn ít nhất 1 bài để ôn nhé!');
+            return;
+          }
+          selectedLessons.delete(lessonId);
+        } else {
+          selectedLessons.add(lessonId);
+        }
+      } else {
+        selectedLessons = new Set([lessonId]);
+        const l = LESSON_MAP.get(lessonId);
+        showToast(`Đang ôn riêng: ${l.num} — ${l.title}`);
+      }
+      onLessonsChanged();
+    }
+
+    function selectPreset(preset) {
+      if (preset === 'all') {
+        selectedLessons = new Set(LESSONS.map(l => l.id));
+        showToast('Đã chọn toàn bộ 6 bài (Bài 6 → Bài 11)');
+      } else if (preset === 'tech') {
+        selectedLessons = new Set(LESSONS.filter(l => l.group === 'tech').map(l => l.id));
+        showToast('Đã chọn phần Công nghệ (Bài 6 → Bài 7)');
+      } else if (preset === 'draw') {
+        selectedLessons = new Set(LESSONS.filter(l => l.group === 'draw').map(l => l.id));
+        showToast('Đã chọn phần Vẽ kĩ thuật (Bài 8 → Bài 11)');
+      }
+      onLessonsChanged();
+    }
+
+    function onLessonsChanged() {
+      focusIndex = 0;
+      if (studyMode === 'exam') {
+        examSubmitted = false;
+        userAnswers = {};
+        document.getElementById('exam-result-banner').classList.add('hidden');
+        buildMockExam();
+      }
+      saveState();
+      renderAll();
+      if (mainTab === 'notes') renderNotes();
+    }
+
+    function getLessonStats(lessonId) {
+      const qs = RAW_QUESTIONS.filter(q => q.lesson === lessonId);
+      let mcqCount = 0, tfCount = 0, totalSub = 0, correctSub = 0;
+      qs.forEach(q => {
+        if (q.type === 'mcq') {
+          mcqCount++;
+          totalSub++;
+          if (userAnswers[q.id] === q.ans) correctSub++;
+        } else {
+          tfCount++;
+          q.items.forEach(it => {
+            totalSub++;
+            if (userAnswers[`${q.id}-${it.key}`] === it.ans) correctSub++;
+          });
+        }
+      });
+      const pct = totalSub ? Math.round((correctSub / totalSub) * 100) : 0;
+      return { mcqCount, tfCount, pct };
+    }
+
+    function renderLessonGrid() {
+      const summaryEl = document.getElementById('selected-lessons-summary');
+      if (selectedLessons.size === LESSONS.length) {
+        summaryEl.textContent = 'Tất cả 6 bài';
+      } else if (selectedLessons.size === 1) {
+        const only = LESSON_MAP.get([...selectedLessons][0]);
+        summaryEl.textContent = only ? only.num : '1 bài';
+      } else {
+        summaryEl.textContent = `${selectedLessons.size}/6 bài`;
+      }
+
+      document.getElementById('lesson-grid').innerHTML = LESSONS.map(l => {
+        const active = selectedLessons.has(l.id);
+        const st = getLessonStats(l.id);
+        return `
+          <button onclick="onClickLesson('${l.id}')" class="lesson-card text-left p-3 rounded-xl flex flex-col justify-between gap-1.5 ${active ? 'is-active' : ''}">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${multiSelectMode ? `<span class="text-xs font-bold" style="color: ${active ? 'var(--accent-2)' : 'var(--text-muted)'};">${active ? '☑' : '☐'}</span>` : ''}
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0" style="background-color: ${active ? 'var(--accent-2)' : 'var(--bg-subtle)'}; color: ${active ? '#FAF7F0' : 'var(--text-main)'};">
+                  ${l.num}
+                </span>
+                <span class="text-xs font-bold truncate">${l.title}</span>
+              </div>
+              <span class="text-[11px] font-semibold shrink-0" style="color: ${st.pct === 100 ? 'var(--correct)' : 'var(--text-muted)'};">${st.pct}%</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-muted w-full">
+              <span class="truncate pr-2">${l.short}</span>
+              <span class="shrink-0 font-medium">${st.mcqCount}TN • ${st.tfCount}ĐS</span>
+            </div>
+            <div class="w-full h-1 rounded-full overflow-hidden mt-0.5" style="background-color: var(--border);">
+              <div class="h-full transition-all duration-300" style="width: ${st.pct}%; background-color: var(--correct);"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. CHẾ ĐỘ LUYỆN TẬP & THI THỬ CHUẨN (24 MCQ + 4 CỤM Đ/S)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildMockExam() {
+      const scoped = RAW_QUESTIONS.filter(q => selectedLessons.has(q.lesson));
+      const mcqs = shuffleArray(scoped.filter(q => q.type === 'mcq')).slice(0, 24);
+      const tfs = shuffleArray(scoped.filter(q => q.type === 'tf')).slice(0, 4);
+      mockExamIds = [...mcqs, ...tfs].map(q => q.id);
+    }
+
+    function startNewMockExam() {
+      studyMode = 'exam';
+      examSubmitted = false;
+      userAnswers = {};
+      typeFilter = 'all';
+      focusIndex = 0;
+      buildMockExam();
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      renderAll();
+      showToast(`Đã rút đề thi thử mới (${mockExamIds.length} câu từ các bài đang chọn)!`);
+    }
+
+    function setStudyMode(mode) {
+      if (studyMode === mode) return;
+      studyMode = mode;
+      examSubmitted = false;
+      focusIndex = 0;
+      typeFilter = 'all';
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      if (mode === 'exam') {
+        userAnswers = {};
+        buildMockExam();
+        showToast(`Thi thử chuẩn (${mockExamIds.length} câu) — làm xong bấm Nộp bài`);
+      } else {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          userAnswers = s.userAnswers || {};
+        } catch (e) { userAnswers = {}; }
+        showToast('Chế độ Luyện tập — hiện giải thích ngay');
+      }
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      if (viewMode === mode) return;
+      viewMode = mode;
+      saveState();
+      renderAll();
+    }
+
+    function getActivePool() {
+      if (studyMode === 'exam') {
+        const map = new Map(RAW_QUESTIONS.map(q => [q.id, q]));
+        return mockExamIds.map(id => map.get(id)).filter(Boolean);
+      }
+      return questions.filter(q => selectedLessons.has(q.lesson));
+    }
+
+    function isQuestionWrong(q) {
+      if (q.type === 'mcq') {
+        const ans = userAnswers[q.id];
+        return ans !== undefined && ans !== q.ans;
+      }
+      return q.items.some(it => {
+        const ans = userAnswers[`${q.id}-${it.key}`];
+        return ans !== undefined && ans !== it.ans;
+      });
+    }
+
+    function isQuestionAnswered(q) {
+      if (q.type === 'mcq') return userAnswers[q.id] !== undefined;
+      return q.items.some(it => userAnswers[`${q.id}-${it.key}`] !== undefined);
+    }
+
+    function isQuestionAllCorrect(q) {
+      if (q.type === 'mcq') return userAnswers[q.id] === q.ans;
+      return q.items.every(it => userAnswers[`${q.id}-${it.key}`] === it.ans);
+    }
+
+    function getFilteredQuestions() {
+      const pool = getActivePool();
+      return pool.filter(q => {
+        if (typeFilter === 'all') return true;
+        if (typeFilter === 'mcq') return q.type === 'mcq';
+        if (typeFilter === 'tf') return q.type === 'tf';
+        if (typeFilter === 'wrong') return isQuestionWrong(q);
+        return true;
+      });
+    }
+
+    function setTypeFilter(f) {
+      typeFilter = f;
+      focusIndex = 0;
+      renderAll();
+    }
+
+    function shuffleQuestions() {
+      if (studyMode === 'exam') {
+        mockExamIds = shuffleArray(mockExamIds);
+      } else {
+        questions = shuffleArray(questions);
+      }
+      focusIndex = 0;
+      renderAll();
+      showToast('Đã trộn ngẫu nhiên thứ tự câu hỏi');
+    }
+
+    function resetCurrentScope() {
+      const pool = getActivePool();
+      pool.forEach(q => {
+        if (q.type === 'mcq') delete userAnswers[q.id];
+        else q.items.forEach(it => delete userAnswers[`${q.id}-${it.key}`]);
+      });
+      examSubmitted = false;
+      focusIndex = 0;
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      if (typeFilter === 'wrong') typeFilter = 'all';
+      if (studyMode === 'practice') saveState();
+      renderAll();
+      showToast('Đã làm mới bài làm trong phạm vi đang chọn');
+    }
+
+    function toggleQuestionMap() {
+      mapOpen = !mapOpen;
+      document.getElementById('question-map-panel').classList.toggle('hidden', !mapOpen);
+      if (mapOpen) renderQuestionMap();
+    }
+
+    function jumpToQuestion(idx) {
+      focusIndex = idx;
+      if (viewMode === 'focus') {
+        renderQuestions();
+        renderQuestionMap();
+      } else {
+        const el = document.getElementById(`q-card-idx-${idx}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function prevQuestion() {
+      if (focusIndex > 0) {
+        focusIndex--;
+        renderQuestions();
+        if (mapOpen) renderQuestionMap();
+      }
+    }
+
+    function nextQuestion() {
+      const list = getFilteredQuestions();
+      if (focusIndex < list.length - 1) {
+        focusIndex++;
+        renderQuestions();
+        if (mapOpen) renderQuestionMap();
+      }
+    }
+
+    function selectMcq(qId, optIdx) {
+      if (studyMode === 'practice' && userAnswers[qId] !== undefined) return;
+      if (studyMode === 'exam' && examSubmitted) return;
+      userAnswers[qId] = optIdx;
+      if (studyMode === 'practice') saveState();
+      renderAll();
+    }
+
+    function selectTf(qId, itemKey, val) {
+      const key = `${qId}-${itemKey}`;
+      if (studyMode === 'practice' && userAnswers[key] !== undefined) return;
+      if (studyMode === 'exam' && examSubmitted) return;
+      userAnswers[key] = val;
+      if (studyMode === 'practice') saveState();
+      renderAll();
+    }
+
+    function submitExam() {
+      if (studyMode !== 'exam') return;
+      examSubmitted = true;
+      const pool = getActivePool();
+
+      // Chấm thang điểm 10 theo chuẩn mới (MCQ = 0.25đ; Đúng/Sai tính tỉ lệ chuẩn)
+      let totalSub = 0, correctSub = 0;
+      pool.forEach(q => {
+        if (q.type === 'mcq') {
+          totalSub++;
+          if (userAnswers[q.id] === q.ans) correctSub++;
+        } else {
+          q.items.forEach(it => {
+            totalSub++;
+            if (userAnswers[`${q.id}-${it.key}`] === it.ans) correctSub++;
+          });
+        }
+      });
+
+      const score = totalSub ? ((correctSub / totalSub) * 10).toFixed(2) : '0.00';
+      document.getElementById('exam-score').textContent = score;
+      const s = parseFloat(score);
+      let msg = '';
+      if (s >= 9) msg = `Quá đỉnh (${correctSub}/${totalSub} ý đúng)! Trận cuối Công nghệ chiều mai chắc kèo 9–10 điểm.`;
+      else if (s >= 7.5) msg = `Rất tốt (${correctSub}/${totalSub} ý đúng)! Vá nhanh mấy câu làm sai nữa là đẹp tuyệt đối.`;
+      else if (s >= 5) msg = `Khá ổn (${correctSub}/${totalSub} ý đúng). Bấm "Xem câu làm sai" hoặc lướt Tab Tóm tắt để chốt kỹ các con số dễ lộn nhé!`;
+      else msg = `Đúng ${correctSub}/${totalSub} ý. Mở Tab "Tóm tắt 6 Bài" đọc 3 phút rồi quay lại cày từng bài lẻ sẽ lên cực nhanh!`;
+
+      document.getElementById('exam-comment').textContent = msg;
+      document.getElementById('exam-result-banner').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. RENDER GIAO DIỆN
+    // =========================================================================
+    function updateControlButtons() {
+      ['practice', 'exam'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        btn.style.backgroundColor = m === studyMode ? 'var(--bg-card)' : 'transparent';
+        btn.style.color = m === studyMode ? 'var(--text-main)' : 'var(--text-muted)';
+        btn.style.boxShadow = m === studyMode ? '0 1px 3px rgba(0,0,0,0.08)' : 'none';
+      });
+      ['focus', 'list'].forEach(v => {
+        const btn = document.getElementById(`view-${v}`);
+        btn.style.backgroundColor = v === viewMode ? 'var(--bg-card)' : 'transparent';
+        btn.style.color = v === viewMode ? 'var(--text-main)' : 'var(--text-muted)';
+        btn.style.boxShadow = v === viewMode ? '0 1px 3px rgba(0,0,0,0.08)' : 'none';
+      });
+      document.getElementById('btn-submit-exam').classList.toggle('hidden', studyMode !== 'exam');
+      document.getElementById('focus-hint').classList.toggle('md:block', viewMode === 'focus');
+    }
+
+    function renderTypeFilterTabs() {
+      const pool = getActivePool();
+      const mcqCount = pool.filter(q => q.type === 'mcq').length;
+      const tfCount = pool.filter(q => q.type === 'tf').length;
+      const wrongCount = pool.filter(q => isQuestionWrong(q)).length;
+
+      const tabs = [
+        { id: 'all', label: `Tất cả (${pool.length})` },
+        { id: 'mcq', label: `Trắc nghiệm (${mcqCount})` },
+        { id: 'tf', label: `Đúng / Sai (${tfCount} cụm)` },
+        { id: 'wrong', label: 'Câu làm sai', badge: wrongCount }
+      ];
+
+      document.getElementById('type-filter-tabs').innerHTML = tabs.map(t => {
+        const active = typeFilter === t.id;
+        const style = active
+          ? `background-color: ${t.id === 'wrong' ? 'var(--wrong)' : 'var(--accent-2)'}; color: #FAF7F0; border-color: transparent;`
+          : `background-color: var(--bg-card); color: var(--text-muted); border-color: var(--border);`;
+        const badge = t.badge !== undefined
+          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-md text-[11px] font-bold" style="background-color: ${active ? 'rgba(255,255,255,0.22)' : 'var(--wrong-bg)'}; color: ${active ? '#FAF7F0' : 'var(--wrong)'};">${t.badge}</span>`
+          : '';
+        return `<button onclick="setTypeFilter('${t.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all" style="${style}">${t.label}${badge}</button>`;
+      }).join('');
+    }
+
+    function updateStats() {
+      const list = getFilteredQuestions();
+      let total = 0, answered = 0, correct = 0, wrong = 0;
+
+      list.forEach(q => {
+        if (q.type === 'mcq') {
+          total++;
+          const ans = userAnswers[q.id];
+          if (ans !== undefined) {
+            answered++;
+            if (ans === q.ans) correct++;
+            else wrong++;
+          }
+        } else {
+          q.items.forEach(it => {
+            total++;
+            const ans = userAnswers[`${q.id}-${it.key}`];
+            if (ans !== undefined) {
+              answered++;
+              if (ans === it.ans) correct++;
+              else wrong++;
+            }
+          });
+        }
+      });
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-answered').textContent = answered;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+
+      const hideGrade = studyMode === 'exam' && !examSubmitted;
+      document.getElementById('stat-correct-pill').classList.toggle('hidden', hideGrade);
+      document.getElementById('stat-wrong-pill').classList.toggle('hidden', hideGrade);
+
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('top-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderQuestionMap() {
+      const list = getFilteredQuestions();
+      const hideGrade = studyMode === 'exam' && !examSubmitted;
+      document.getElementById('question-map-grid').innerHTML = list.map((q, idx) => {
+        const isCurr = viewMode === 'focus' && idx === focusIndex;
+        let bg = 'var(--bg-page)', color = 'var(--text-muted)', border = 'var(--border)';
+
+        if (isQuestionAnswered(q)) {
+          if (hideGrade) { bg = 'var(--accent)'; color = '#FAF7F0'; border = 'var(--accent)'; }
+          else if (isQuestionWrong(q)) { bg = 'var(--wrong)'; color = '#FAF7F0'; border = 'var(--wrong)'; }
+          else if (isQuestionAllCorrect(q)) { bg = 'var(--correct)'; color = '#FAF7F0'; border = 'var(--correct)'; }
+          else { bg = 'var(--accent)'; color = '#FAF7F0'; border = 'var(--accent)'; }
+        }
+
+        const ring = isCurr ? 'outline: 2px solid var(--text-main); outline-offset: 1px;' : '';
+        const l = LESSON_MAP.get(q.lesson);
+        return `<button onclick="jumpToQuestion(${idx})" title="${l ? l.num : ''} (${q.type === 'tf' ? 'Đúng/Sai' : 'Trắc nghiệm'})" class="h-8 rounded-lg text-xs font-semibold border transition-all hover:opacity-85" style="background-color:${bg}; color:${color}; border-color:${border}; ${ring}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function renderQuestionCard(q, idx) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const lesson = LESSON_MAP.get(q.lesson);
+      const lessonTag = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background-color: var(--accent-soft); color: var(--accent);">${lesson.num}: ${lesson.title}</span>`;
+      const diagramHtml = q.svg && DIAGRAMS[q.svg] ? `<div class="mb-5">${DIAGRAMS[q.svg]}</div>` : '';
+
+      // --- CÂU TRẮC NGHIỆM 4 LỰA CHỌN ---
+      if (q.type === 'mcq') {
+        const userAns = userAnswers[q.id];
+        const showResult = (studyMode === 'practice' && userAns !== undefined) || (studyMode === 'exam' && examSubmitted);
+        const isCorrect = userAns === q.ans;
+
+        const optionsHtml = q.opts.map((opt, optIdx) => {
+          let cls = '';
+          let badgeStyle = 'background-color: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);';
+          if (showResult) {
+            if (optIdx === q.ans) {
+              cls = 'is-correct font-medium';
+              badgeStyle = 'background-color: var(--correct); color: #FAF7F0; border: 1px solid var(--correct);';
+            } else if (optIdx === userAns && !isCorrect) {
+              cls = 'is-wrong';
+              badgeStyle = 'background-color: var(--wrong); color: #FAF7F0; border: 1px solid var(--wrong);';
+            } else cls = 'is-dim';
+          } else if (userAns === optIdx) {
+            cls = 'is-selected font-medium';
+            badgeStyle = 'background-color: var(--accent); color: #FAF7F0; border: 1px solid var(--accent);';
+          }
+          return `
+            <button onclick="selectMcq('${q.id}', ${optIdx})" class="opt-btn w-full text-left p-4 rounded-xl flex items-start gap-3.5 ${cls}">
+              <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold mt-0.5" style="${badgeStyle}">${letters[optIdx]}</span>
+              <span class="q-option">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const noteHtml = showResult ? `
+          <div class="mt-5 p-4 rounded-xl q-note animate-gentle" style="background-color: ${isCorrect ? 'var(--correct-bg)' : 'var(--wrong-bg)'}; border-left: 3px solid ${isCorrect ? 'var(--correct)' : 'var(--wrong)'};">
+            <div class="font-semibold mb-1" style="color: ${isCorrect ? 'var(--correct)' : 'var(--wrong)'};">
+              ${isCorrect ? '✓ Chính xác!' : `✕ Chưa đúng — Đáp án chuẩn là ${letters[q.ans]}.`}
+            </div>
+            <p class="text-muted"><strong style="color: var(--text-main);">Thầy Tèo giải thích:</strong> ${escapeHtml(q.exp)}</p>
+          </div>
+        ` : '';
+
+        return `
+          <article id="q-card-idx-${idx}" class="surface-card rounded-2xl p-6 sm:p-8 animate-gentle">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-semibold uppercase tracking-widest text-muted">Câu ${idx + 1} <span class="opacity-70">(${q.orig})</span> • Trắc nghiệm</span>
+              ${lessonTag}
+            </div>
+            ${diagramHtml}
+            <h3 class="q-title font-semibold mb-5">${escapeHtml(q.q)}</h3>
+            <div class="grid grid-cols-1 gap-3">${optionsHtml}</div>
+            ${noteHtml}
+          </article>
+        `;
+      }
+
+      // --- CÂU ĐÚNG / SAI 4 Ý ---
+      const itemsHtml = q.items.map(it => {
+        const key = `${q.id}-${it.key}`;
+        const userAns = userAnswers[key];
+        const showResult = (studyMode === 'practice' && userAns !== undefined) || (studyMode === 'exam' && examSubmitted);
+        const isCorrect = userAns === it.ans;
+
+        const btnStyle = (val) => {
+          if (showResult) {
+            if (val === it.ans) return `background-color: var(--correct); color: #FAF7F0; border-color: var(--correct);`;
+            if (val === userAns && !isCorrect) return `background-color: var(--wrong); color: #FAF7F0; border-color: var(--wrong);`;
+            return `background-color: var(--bg-page); color: var(--text-muted); border-color: var(--border); opacity: 0.45;`;
+          }
+          if (userAns === val) return `background-color: var(--accent-2); color: #FAF7F0; border-color: var(--accent-2);`;
+          return `background-color: var(--bg-card); color: var(--text-main); border-color: var(--border);`;
+        };
+
+        const expHtml = showResult ? `
+          <div class="mt-3 pt-2.5 border-t q-note animate-gentle" style="border-color: var(--border); color: ${isCorrect ? 'var(--correct)' : 'var(--wrong)'};">
+            <strong>${isCorrect ? '✓ Chuẩn xác' : `✕ Đáp án: ${it.ans ? 'Đúng' : 'Sai'}`}</strong>
+            <span class="text-muted"> — ${escapeHtml(it.exp)}</span>
+          </div>
+        ` : '';
+
+        return `
+          <div class="p-4 rounded-xl" style="background-color: var(--bg-page); border: 1px solid var(--border);">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <p class="q-option">
+                <span class="font-bold mr-1.5" style="color: var(--accent);">${it.key})</span>${escapeHtml(it.text)}
+              </p>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="selectTf('${q.id}', '${it.key}', true)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all min-w-[76px]" style="${btnStyle(true)}">Đúng</button>
+                <button onclick="selectTf('${q.id}', '${it.key}', false)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all min-w-[76px]" style="${btnStyle(false)}">Sai</button>
+              </div>
+            </div>
+            ${expHtml}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article id="q-card-idx-${idx}" class="surface-card rounded-2xl p-6 sm:p-8 animate-gentle">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-semibold uppercase tracking-widest text-muted">Câu ${idx + 1} <span class="opacity-70">(${q.orig})</span> • Trắc nghiệm Đúng / Sai</span>
+            ${lessonTag}
+          </div>
+          ${diagramHtml}
+          <h3 class="q-title font-semibold mb-5">${escapeHtml(q.title)}</h3>
+          <div class="space-y-3">${itemsHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const focusNav = document.getElementById('focus-nav');
+      const list = getFilteredQuestions();
+
+      if (list.length === 0) {
+        focusNav.classList.add('hidden');
+        focusNav.classList.remove('flex');
+        container.innerHTML = `
+          <div class="surface-card rounded-2xl p-10 text-center space-y-2">
+            <div class="text-3xl mb-2">✦</div>
+            <h3 class="font-serif-ed text-xl font-bold">${typeFilter === 'wrong' ? 'Tuyệt vời! Hiện không có câu nào làm sai.' : 'Không có câu hỏi nào trong mục này.'}</h3>
+            <p class="text-sm text-muted">Ông hãy chọn thêm bài ở bảng Chọn bài phía trên hoặc chuyển sang Thi thử chuẩn nhé.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (viewMode === 'focus') {
+        if (focusIndex >= list.length) focusIndex = list.length - 1;
+        if (focusIndex < 0) focusIndex = 0;
+        container.innerHTML = renderQuestionCard(list[focusIndex], focusIndex);
+        focusNav.classList.remove('hidden');
+        focusNav.classList.add('flex');
+        document.getElementById('focus-counter').textContent = `Câu ${focusIndex + 1} / ${list.length}`;
+        document.getElementById('btn-prev').disabled = focusIndex === 0;
+        document.getElementById('btn-next').disabled = focusIndex === list.length - 1;
+      } else {
+        focusNav.classList.add('hidden');
+        focusNav.classList.remove('flex');
+        container.innerHTML = list.map((q, i) => renderQuestionCard(q, i)).join('');
+      }
+    }
+
+    function renderNotes() {
+      const chosen = LESSONS.filter(l => selectedLessons.has(l.id));
+      document.getElementById('notes-container').innerHTML = chosen.map(l => `
+        <article class="surface-card rounded-2xl p-5 sm:p-6 space-y-3.5 animate-gentle">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border);">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold" style="background-color: var(--accent-2); color: #FAF7F0;">${l.num}</span>
+              <h3 class="font-serif-ed text-lg font-bold">${l.title}</h3>
+            </div>
+            <button onclick="selectedLessons = new Set(['${l.id}']); switchMainTab('quiz'); onLessonsChanged();" class="px-3 py-1 rounded-lg text-xs font-semibold surface-subtle hover:opacity-85">
+              Luyện riêng ${l.num} →
+            </button>
+          </div>
+          ${l.svgId && DIAGRAMS[l.svgId] ? `<div>${DIAGRAMS[l.svgId]}</div>` : ''}
+          <div class="q-option space-y-2">
+            ${l.notes.map(n => `<p>• ${n}</p>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderLessonGrid();
+      updateControlButtons();
+      renderTypeFilterTabs();
+      updateStats();
+      renderQuestions();
+      if (mapOpen) renderQuestionMap();
+    }
+
+    // =========================================================================
+    // 9. PHÍM TẮT TIỆN DỤNG
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (mainTab !== 'quiz' || viewMode !== 'focus') return;
+      if (e.key === 'ArrowRight') { nextQuestion(); return; }
+      if (e.key === 'ArrowLeft') { prevQuestion(); return; }
+
+      const list = getFilteredQuestions();
+      const q = list[focusIndex];
+      if (!q || q.type !== 'mcq') return;
+      const map = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 };
+      const idx = map[e.key.toLowerCase()];
+      if (idx !== undefined && idx < q.opts.length) selectMcq(q.id, idx);
+    });
+
+    // =========================================================================
+    // KHỞI CHẠY ỨNG DỤNG
+    // =========================================================================
+    loadState();
+    renderAll();
+    renderNotes();
+    switchMainTab('quiz');
+  </script>
+</body>
+</html>
